@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "citizenalchemy:table_recherche",
+          "functions": [
+            {
+              "function": "minecraft:copy_state",
+              "block": "citizenalchemy:table_recherche",
+              "properties": [
+                "niveau"
+              ]
+            }
+          ]
+        }
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ]
+    }
+  ]
+}

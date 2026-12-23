@@ -1,0 +1,94 @@
+{
+  "variants": {
+    "actif=false,facing=north,niveau=1": {
+      "model": "citizenalchemy:block/etabli_alchimique_1"
+    },
+    "actif=false,facing=east,niveau=1": {
+      "model": "citizenalchemy:block/etabli_alchimique_1",
+      "y": 90
+    },
+    "actif=false,facing=south,niveau=1": {
+      "model": "citizenalchemy:block/etabli_alchimique_1",
+      "y": 180
+    },
+    "actif=false,facing=west,niveau=1": {
+      "model": "citizenalchemy:block/etabli_alchimique_1",
+      "y": 270
+    },
+    "actif=true,facing=north,niveau=1": {
+      "model": "citizenalchemy:block/etabli_alchimique_1_actif"
+    },
+    "actif=true,facing=east,niveau=1": {
+      "model": "citizenalchemy:block/etabli_alchimique_1_actif",
+      "y": 90
+    },
+    "actif=true,facing=south,niveau=1": {
+      "model": "citizenalchemy:block/etabli_alchimique_1_actif",
+      "y": 180
+    },
+    "actif=true,facing=west,niveau=1": {
+      "model": "citizenalchemy:block/etabli_alchimique_1_actif",
+      "y": 270
+    },
+    "actif=false,facing=north,niveau=2": {
+      "model": "citizenalchemy:block/etabli_alchimique_2"
+    },
+    "actif=false,facing=east,niveau=2": {
+      "model": "citizenalchemy:block/etabli_alchimique_2",
+      "y": 90
+    },
+    "actif=false,facing=south,niveau=2": {
+      "model": "citizenalchemy:block/etabli_alchimique_2",
+      "y": 180
+    },
+    "actif=false,facing=west,niveau=2": {
+      "model": "citizenalchemy:block/etabli_alchimique_2",
+      "y": 270
+    },
+    "actif=true,facing=north,niveau=2": {
+      "model": "citizenalchemy:block/etabli_alchimique_2_actif"
+    },
+    "actif=true,facing=east,niveau=2": {
+      "model": "citizenalchemy:block/etabli_alchimique_2_actif",
+      "y": 90
+    },
+    "actif=true,facing=south,niveau=2": {
+      "model": "citizenalchemy:block/etabli_alchimique_2_actif",
+      "y": 180
+    },
+    "actif=true,facing=west,niveau=2": {
+      "model": "citizenalchemy:block/etabli_alchimique_2_actif",
+      "y": 270
+    },
+    "actif=false,facing=north,niveau=3": {
+      "model": "citizenalchemy:block/etabli_alchimique_3"
+    },
+    "actif=false,facing=east,niveau=3": {
+      "model": "citizenalchemy:block/etabli_alchimique_3",
+      "y": 90
+    },
+    "actif=false,facing=south,niveau=3": {
+      "model": "citizenalchemy:block/etabli_alchimique_3",
+      "y": 180
+    },
+    "actif=false,facing=west,niveau=3": {
+      "model": "citizenalchemy:block/etabli_alchimique_3",
+      "y": 270
+    },
+    "actif=true,facing=north,niveau=3": {
+      "model": "citizenalchemy:block/etabli_alchimique_3_actif"
+    },
+    "actif=true,facing=east,niveau=3": {
+      "model": "citizenalchemy:block/etabli_alchimique_3_actif",
+      "y": 90
+    },
+    "actif=true,facing=south,niveau=3": {
+      "model": "citizenalchemy:block/etabli_alchimique_3_actif",
+      "y": 180
+    },
+    "actif=true,facing=west,niveau=3": {
+      "model": "citizenalchemy:block/etabli_alchimique_3_actif",
+      "y": 270
+    }
+  }
+}

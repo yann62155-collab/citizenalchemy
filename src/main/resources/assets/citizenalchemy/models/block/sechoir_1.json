@@ -1,0 +1,6 @@
+{
+  "parent": "citizenalchemy:block/sechoir_base",
+  "textures": {
+    "garn": "citizenalchemy:block/garniture_1"
+  }
+}

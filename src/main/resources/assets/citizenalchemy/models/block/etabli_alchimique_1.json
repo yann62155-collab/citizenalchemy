@@ -1,0 +1,6 @@
+{
+  "parent": "citizenalchemy:block/etabli_alchimique_base",
+  "textures": {
+    "garn": "citizenalchemy:block/garniture_1"
+  }
+}

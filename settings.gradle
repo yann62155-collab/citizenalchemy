@@ -1,0 +1,11 @@
+pluginManagement {
+    repositories {
+        gradlePluginPortal()
+        maven { url = 'https://maven.neoforged.net/releases' }
+        // Fallback mirror for plugin transitive dependencies when Maven Central rate-limits CI.
+        maven { url = 'https://maven.aliyun.com/repository/central' }
+        mavenCentral()
+    }
+}
+
+rootProject.name = 'CitizenAlchemy'

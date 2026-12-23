@@ -1,0 +1,49 @@
+{
+  "variants": {
+    "facing=north,niveau=1": {
+      "model": "citizenalchemy:block/etagere_alchimique_1"
+    },
+    "facing=east,niveau=1": {
+      "model": "citizenalchemy:block/etagere_alchimique_1",
+      "y": 90
+    },
+    "facing=south,niveau=1": {
+      "model": "citizenalchemy:block/etagere_alchimique_1",
+      "y": 180
+    },
+    "facing=west,niveau=1": {
+      "model": "citizenalchemy:block/etagere_alchimique_1",
+      "y": 270
+    },
+    "facing=north,niveau=2": {
+      "model": "citizenalchemy:block/etagere_alchimique_2"
+    },
+    "facing=east,niveau=2": {
+      "model": "citizenalchemy:block/etagere_alchimique_2",
+      "y": 90
+    },
+    "facing=south,niveau=2": {
+      "model": "citizenalchemy:block/etagere_alchimique_2",
+      "y": 180
+    },
+    "facing=west,niveau=2": {
+      "model": "citizenalchemy:block/etagere_alchimique_2",
+      "y": 270
+    },
+    "facing=north,niveau=3": {
+      "model": "citizenalchemy:block/etagere_alchimique_3"
+    },
+    "facing=east,niveau=3": {
+      "model": "citizenalchemy:block/etagere_alchimique_3",
+      "y": 90
+    },
+    "facing=south,niveau=3": {
+      "model": "citizenalchemy:block/etagere_alchimique_3",
+      "y": 180
+    },
+    "facing=west,niveau=3": {
+      "model": "citizenalchemy:block/etagere_alchimique_3",
+      "y": 270
+    }
+  }
+}

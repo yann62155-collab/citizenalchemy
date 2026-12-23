@@ -1,0 +1,7 @@
+{
+  "parent": "citizenalchemy:block/chaudron_alchimique_base_actif",
+  "textures": {
+    "garn": "citizenalchemy:block/garniture_2",
+    "liquide": "citizenalchemy:block/liquide_actif"
+  }
+}

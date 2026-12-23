@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "age=0": {
+      "model": "citizenalchemy:block/plante_champignon_spectral_0"
+    },
+    "age=1": {
+      "model": "citizenalchemy:block/plante_champignon_spectral_1"
+    },
+    "age=2": {
+      "model": "citizenalchemy:block/plante_champignon_spectral_2"
+    },
+    "age=3": {
+      "model": "citizenalchemy:block/plante_champignon_spectral_3"
+    }
+  }
+}

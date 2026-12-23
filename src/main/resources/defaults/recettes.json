@@ -1,0 +1,2166 @@
+{
+  "recettes": [
+    {
+      "id": "antidote",
+      "nom": "Antidote",
+      "description": "Chasse les poisons et toute affection néfaste du corps.",
+      "categorie": "medicinale",
+      "station": "etabli_alchimique",
+      "niveauStation": 1,
+      "rang": 1,
+      "secondes": 20,
+      "rarete": 0,
+      "valeur": 8,
+      "xp": 8,
+      "ingredients": {
+        "minecraft:glass_bottle": 1,
+        "herbe_sechee": 1,
+        "minecraft:charcoal": 1
+      },
+      "resultat": "",
+      "nombre": 1,
+      "effets": [],
+      "purifie": true,
+      "icone": 1,
+      "secrete": false,
+      "depart": true,
+      "obtention": "depart",
+      "active": true
+    },
+    {
+      "id": "elixir_guerison",
+      "nom": "Élixir de guérison",
+      "description": "Referme aussitôt les plaies légères.",
+      "categorie": "medicinale",
+      "station": "etabli_alchimique",
+      "niveauStation": 1,
+      "rang": 1,
+      "secondes": 25,
+      "rarete": 0,
+      "valeur": 12,
+      "xp": 10,
+      "ingredients": {
+        "minecraft:glass_bottle": 1,
+        "herbe_medicinale": 2,
+        "minecraft:honey_bottle": 1
+      },
+      "resultat": "",
+      "nombre": 1,
+      "effets": [
+        {
+          "effet": "minecraft:instant_health",
+          "niveau": 1,
+          "secondes": 0
+        }
+      ],
+      "purifie": false,
+      "icone": 2,
+      "secrete": false,
+      "depart": true,
+      "obtention": "depart",
+      "active": true
+    },
+    {
+      "id": "potion_vitalite",
+      "nom": "Potion de vitalité",
+      "description": "Le cœur bat plus fort : deux cœurs de plus tant que l'effet dure.",
+      "categorie": "medicinale",
+      "station": "etabli_alchimique",
+      "niveauStation": 1,
+      "rang": 1,
+      "secondes": 40,
+      "rarete": 1,
+      "valeur": 18,
+      "xp": 12,
+      "ingredients": {
+        "minecraft:glass_bottle": 1,
+        "essence_vitale": 1,
+        "minecraft:golden_carrot": 1
+      },
+      "resultat": "",
+      "nombre": 1,
+      "effets": [
+        {
+          "effet": "vitalite",
+          "niveau": 1,
+          "secondes": 240
+        }
+      ],
+      "purifie": false,
+      "icone": 3,
+      "secrete": false,
+      "depart": false,
+      "obtention": "recherche",
+      "active": true
+    },
+    {
+      "id": "elixir_regeneration",
+      "nom": "Élixir de régénération",
+      "description": "Les chairs se reforment lentement, même en marchant.",
+      "categorie": "medicinale",
+      "station": "chaudron_alchimique",
+      "niveauStation": 1,
+      "rang": 2,
+      "secondes": 60,
+      "rarete": 1,
+      "valeur": 30,
+      "xp": 16,
+      "ingredients": {
+        "minecraft:glass_bottle": 1,
+        "infusion_cicatrisante": 1,
+        "pollen_dore": 1,
+        "minecraft:sweet_berries": 2
+      },
+      "resultat": "",
+      "nombre": 1,
+      "effets": [
+        {
+          "effet": "minecraft:regeneration",
+          "niveau": 1,
+          "secondes": 30
+        }
+      ],
+      "purifie": false,
+      "icone": 4,
+      "secrete": false,
+      "depart": false,
+      "obtention": "recherche",
+      "active": true
+    },
+    {
+      "id": "potion_resistance",
+      "nom": "Potion de résistance",
+      "description": "La peau durcit comme une vieille écorce.",
+      "categorie": "medicinale",
+      "station": "chaudron_alchimique",
+      "niveauStation": 1,
+      "rang": 2,
+      "secondes": 60,
+      "rarete": 1,
+      "valeur": 32,
+      "xp": 16,
+      "ingredients": {
+        "minecraft:glass_bottle": 1,
+        "racine_sechee": 1,
+        "ecaille_de_basilic": 1,
+        "infusion_fortifiante": 1
+      },
+      "resultat": "",
+      "nombre": 1,
+      "effets": [
+        {
+          "effet": "minecraft:resistance",
+          "niveau": 1,
+          "secondes": 90
+        }
+      ],
+      "purifie": false,
+      "icone": 5,
+      "secrete": false,
+      "depart": false,
+      "obtention": "recherche",
+      "active": true
+    },
+    {
+      "id": "elixir_force",
+      "nom": "Élixir de force",
+      "description": "Un feu sourd monte dans les bras.",
+      "categorie": "offensive",
+      "station": "chaudron_alchimique",
+      "niveauStation": 1,
+      "rang": 2,
+      "secondes": 60,
+      "rarete": 1,
+      "valeur": 30,
+      "xp": 16,
+      "ingredients": {
+        "minecraft:glass_bottle": 1,
+        "racine_de_sang": 2,
+        "minecraft:blaze_powder": 1
+      },
+      "resultat": "",
+      "nombre": 1,
+      "effets": [
+        {
+          "effet": "minecraft:strength",
+          "niveau": 1,
+          "secondes": 120
+        }
+      ],
+      "purifie": false,
+      "icone": 6,
+      "secrete": false,
+      "depart": false,
+      "obtention": "recherche",
+      "active": true
+    },
+    {
+      "id": "potion_puissance",
+      "nom": "Potion de puissance",
+      "description": "Réservée aux guerriers qui savent s'arrêter.",
+      "categorie": "offensive",
+      "station": "alambic_avance",
+      "niveauStation": 1,
+      "rang": 3,
+      "secondes": 120,
+      "rarete": 2,
+      "valeur": 60,
+      "xp": 24,
+      "ingredients": {
+        "minecraft:glass_bottle": 1,
+        "racine_sechee": 2,
+        "essence_ardente": 1,
+        "cristal_arcanique": 1
+      },
+      "resultat": "",
+      "nombre": 1,
+      "effets": [
+        {
+          "effet": "minecraft:strength",
+          "niveau": 2,
+          "secondes": 75
+        },
+        {
+          "effet": "minecraft:haste",
+          "niveau": 1,
+          "secondes": 75
+        }
+      ],
+      "purifie": false,
+      "icone": 7,
+      "secrete": false,
+      "depart": false,
+      "obtention": "recherche",
+      "active": true
+    },
+    {
+      "id": "elixir_precision",
+      "nom": "Élixir de précision",
+      "description": "L'œil suit la flèche jusqu'à sa cible : les tirs frappent plus fort.",
+      "categorie": "offensive",
+      "station": "chaudron_alchimique",
+      "niveauStation": 1,
+      "rang": 2,
+      "secondes": 60,
+      "rarete": 1,
+      "valeur": 28,
+      "xp": 16,
+      "ingredients": {
+        "minecraft:glass_bottle": 1,
+        "pollen_dore": 1,
+        "minecraft:spider_eye": 1,
+        "minecraft:feather": 2
+      },
+      "resultat": "",
+      "nombre": 1,
+      "effets": [
+        {
+          "effet": "precision",
+          "niveau": 1,
+          "secondes": 180
+        }
+      ],
+      "purifie": false,
+      "icone": 8,
+      "secrete": false,
+      "depart": false,
+      "obtention": "recherche",
+      "active": true
+    },
+    {
+      "id": "potion_faiblesse",
+      "nom": "Potion de faiblesse",
+      "description": "Coupe les forces de celui qui la boit. À manier avec honneur.",
+      "categorie": "offensive",
+      "station": "etabli_alchimique",
+      "niveauStation": 1,
+      "rang": 1,
+      "secondes": 30,
+      "rarete": 0,
+      "valeur": 10,
+      "xp": 10,
+      "ingredients": {
+        "minecraft:glass_bottle": 1,
+        "racine_de_sang": 1,
+        "minecraft:fermented_spider_eye": 1
+      },
+      "resultat": "",
+      "nombre": 1,
+      "effets": [
+        {
+          "effet": "minecraft:weakness",
+          "niveau": 1,
+          "secondes": 90
+        }
+      ],
+      "purifie": false,
+      "icone": 9,
+      "secrete": false,
+      "depart": false,
+      "obtention": "recherche",
+      "active": true
+    },
+    {
+      "id": "potion_vision_nocturne",
+      "nom": "Potion de vision nocturne",
+      "description": "La nuit devient un crépuscule d'argent.",
+      "categorie": "utilitaire",
+      "station": "etabli_alchimique",
+      "niveauStation": 1,
+      "rang": 1,
+      "secondes": 30,
+      "rarete": 0,
+      "valeur": 14,
+      "xp": 10,
+      "ingredients": {
+        "minecraft:glass_bottle": 1,
+        "petales_lunaires": 1,
+        "minecraft:carrot": 1
+      },
+      "resultat": "",
+      "nombre": 1,
+      "effets": [
+        {
+          "effet": "minecraft:night_vision",
+          "niveau": 1,
+          "secondes": 240
+        }
+      ],
+      "purifie": false,
+      "icone": 10,
+      "secrete": false,
+      "depart": false,
+      "obtention": "recherche",
+      "active": true
+    },
+    {
+      "id": "elixir_vitesse",
+      "nom": "Élixir de vitesse",
+      "description": "Le pas s'allège, la route raccourcit.",
+      "categorie": "utilitaire",
+      "station": "etabli_alchimique",
+      "niveauStation": 1,
+      "rang": 1,
+      "secondes": 30,
+      "rarete": 0,
+      "valeur": 14,
+      "xp": 10,
+      "ingredients": {
+        "minecraft:glass_bottle": 1,
+        "herbe_sechee": 1,
+        "minecraft:sugar": 2
+      },
+      "resultat": "",
+      "nombre": 1,
+      "effets": [
+        {
+          "effet": "minecraft:speed",
+          "niveau": 1,
+          "secondes": 150
+        }
+      ],
+      "purifie": false,
+      "icone": 11,
+      "secrete": false,
+      "depart": true,
+      "obtention": "depart",
+      "active": true
+    },
+    {
+      "id": "potion_respiration",
+      "nom": "Potion de respiration aquatique",
+      "description": "Les pêcheurs de perles ne descendent jamais sans elle.",
+      "categorie": "utilitaire",
+      "station": "chaudron_alchimique",
+      "niveauStation": 1,
+      "rang": 2,
+      "secondes": 50,
+      "rarete": 1,
+      "valeur": 24,
+      "xp": 14,
+      "ingredients": {
+        "minecraft:glass_bottle": 1,
+        "essence_lunaire": 1,
+        "minecraft:kelp": 3
+      },
+      "resultat": "",
+      "nombre": 1,
+      "effets": [
+        {
+          "effet": "minecraft:water_breathing",
+          "niveau": 1,
+          "secondes": 240
+        }
+      ],
+      "purifie": false,
+      "icone": 12,
+      "secrete": false,
+      "depart": false,
+      "obtention": "recherche",
+      "active": true
+    },
+    {
+      "id": "elixir_feu",
+      "nom": "Élixir de résistance au feu",
+      "description": "Les flammes lèchent la peau sans la mordre.",
+      "categorie": "utilitaire",
+      "station": "chaudron_alchimique",
+      "niveauStation": 1,
+      "rang": 2,
+      "secondes": 50,
+      "rarete": 1,
+      "valeur": 26,
+      "xp": 14,
+      "ingredients": {
+        "minecraft:glass_bottle": 1,
+        "essence_ardente": 1,
+        "minecraft:magma_cream": 1
+      },
+      "resultat": "",
+      "nombre": 1,
+      "effets": [
+        {
+          "effet": "minecraft:fire_resistance",
+          "niveau": 1,
+          "secondes": 210
+        }
+      ],
+      "purifie": false,
+      "icone": 13,
+      "secrete": false,
+      "depart": false,
+      "obtention": "recherche",
+      "active": true
+    },
+    {
+      "id": "elixir_ombre",
+      "nom": "Élixir de l'Ombre",
+      "description": "Les bêtes cessent de te voir, et ta silhouette s'efface.",
+      "categorie": "mysterieuse",
+      "station": "alambic_avance",
+      "niveauStation": 1,
+      "rang": 4,
+      "secondes": 240,
+      "rarete": 3,
+      "valeur": 140,
+      "xp": 45,
+      "ingredients": {
+        "minecraft:glass_bottle": 1,
+        "essence_d_ombre": 2,
+        "champignon_spectral": 1,
+        "minecraft:phantom_membrane": 1
+      },
+      "resultat": "",
+      "nombre": 1,
+      "effets": [
+        {
+          "effet": "ombre",
+          "niveau": 1,
+          "secondes": 90
+        },
+        {
+          "effet": "minecraft:invisibility",
+          "niveau": 1,
+          "secondes": 90
+        }
+      ],
+      "purifie": false,
+      "icone": 14,
+      "secrete": true,
+      "depart": false,
+      "obtention": "donjon",
+      "active": true
+    },
+    {
+      "id": "sang_titan",
+      "nom": "Sang de Titan",
+      "description": "Le corps grandit, le sol tremble un peu.",
+      "categorie": "mysterieuse",
+      "station": "alambic_avance",
+      "niveauStation": 2,
+      "rang": 4,
+      "secondes": 300,
+      "rarete": 3,
+      "valeur": 180,
+      "xp": 50,
+      "ingredients": {
+        "minecraft:glass_bottle": 1,
+        "poudre_de_titan": 1,
+        "racine_de_sang": 3,
+        "cristal_arcanique": 1
+      },
+      "resultat": "",
+      "nombre": 1,
+      "effets": [
+        {
+          "effet": "sang_de_titan",
+          "niveau": 1,
+          "secondes": 120
+        }
+      ],
+      "purifie": false,
+      "icone": 15,
+      "secrete": false,
+      "depart": false,
+      "obtention": "donjon",
+      "active": true
+    },
+    {
+      "id": "larmes_lune",
+      "nom": "Larmes de la Lune",
+      "description": "Tant que la nuit dure, la lune soigne celui qui l'a bue.",
+      "categorie": "mysterieuse",
+      "station": "alambic_avance",
+      "niveauStation": 1,
+      "rang": 4,
+      "secondes": 240,
+      "rarete": 3,
+      "valeur": 150,
+      "xp": 45,
+      "ingredients": {
+        "minecraft:glass_bottle": 1,
+        "essence_lunaire": 2,
+        "fleur_lunaire": 2,
+        "infusion_nocturne": 1,
+        "minecraft:ghast_tear": 1
+      },
+      "resultat": "",
+      "nombre": 1,
+      "effets": [
+        {
+          "effet": "larmes_de_lune",
+          "niveau": 1,
+          "secondes": 300
+        }
+      ],
+      "purifie": false,
+      "icone": 16,
+      "secrete": false,
+      "depart": false,
+      "obtention": "recherche",
+      "active": true
+    },
+    {
+      "id": "essence_phoenix",
+      "nom": "Essence de Phoenix",
+      "description": "Une seule fois, la mort recule dans une gerbe de feu.",
+      "categorie": "mysterieuse",
+      "station": "alambic_avance",
+      "niveauStation": 2,
+      "rang": 5,
+      "secondes": 480,
+      "rarete": 4,
+      "valeur": 400,
+      "xp": 80,
+      "ingredients": {
+        "minecraft:glass_bottle": 1,
+        "larme_de_phoenix": 1,
+        "essence_ardente": 2,
+        "pollen_dore": 2,
+        "infusion_cicatrisante": 1
+      },
+      "resultat": "",
+      "nombre": 1,
+      "effets": [
+        {
+          "effet": "renaissance",
+          "niveau": 1,
+          "secondes": 600
+        }
+      ],
+      "purifie": false,
+      "icone": 17,
+      "secrete": true,
+      "depart": false,
+      "obtention": "donjon",
+      "active": true
+    },
+    {
+      "id": "elixir_dragon",
+      "nom": "Élixir du Dragon",
+      "description": "Le feu ne brûle plus son maître, et chaque coup embrase l'ennemi.",
+      "categorie": "mysterieuse",
+      "station": "alambic_avance",
+      "niveauStation": 3,
+      "rang": 5,
+      "secondes": 600,
+      "rarete": 4,
+      "valeur": 500,
+      "xp": 90,
+      "ingredients": {
+        "minecraft:glass_bottle": 1,
+        "essence_de_dragon": 1,
+        "ecaille_de_basilic": 2,
+        "poudre_de_titan": 1,
+        "cristal_arcanique": 2
+      },
+      "resultat": "",
+      "nombre": 1,
+      "effets": [
+        {
+          "effet": "souffle_du_dragon",
+          "niveau": 1,
+          "secondes": 180
+        },
+        {
+          "effet": "minecraft:fire_resistance",
+          "niveau": 1,
+          "secondes": 180
+        }
+      ],
+      "purifie": false,
+      "icone": 18,
+      "secrete": true,
+      "depart": false,
+      "obtention": "donjon",
+      "active": true
+    },
+    {
+      "id": "secher_herbe",
+      "nom": "Herbe séchée",
+      "description": "Suspendue tête en bas, l'herbe garde toute sa vertu.",
+      "categorie": "preparation",
+      "station": "sechoir",
+      "niveauStation": 1,
+      "rang": 1,
+      "secondes": 30,
+      "rarete": 0,
+      "valeur": 3,
+      "xp": 2,
+      "ingredients": {
+        "herbe_medicinale": 2
+      },
+      "resultat": "herbe_sechee",
+      "nombre": 2,
+      "effets": [],
+      "purifie": false,
+      "icone": 0,
+      "secrete": false,
+      "depart": true,
+      "obtention": "depart",
+      "active": true
+    },
+    {
+      "id": "secher_lune",
+      "nom": "Pétales lunaires",
+      "description": "Séchés à l'abri du soleil, ils luisent encore.",
+      "categorie": "preparation",
+      "station": "sechoir",
+      "niveauStation": 1,
+      "rang": 1,
+      "secondes": 60,
+      "rarete": 1,
+      "valeur": 8,
+      "xp": 3,
+      "ingredients": {
+        "fleur_lunaire": 1
+      },
+      "resultat": "petales_lunaires",
+      "nombre": 2,
+      "effets": [],
+      "purifie": false,
+      "icone": 0,
+      "secrete": false,
+      "depart": true,
+      "obtention": "depart",
+      "active": true
+    },
+    {
+      "id": "secher_racine",
+      "nom": "Racine séchée",
+      "description": "La sève durcit et se concentre.",
+      "categorie": "preparation",
+      "station": "sechoir",
+      "niveauStation": 1,
+      "rang": 1,
+      "secondes": 45,
+      "rarete": 1,
+      "valeur": 6,
+      "xp": 3,
+      "ingredients": {
+        "racine_de_sang": 1
+      },
+      "resultat": "racine_sechee",
+      "nombre": 1,
+      "effets": [],
+      "purifie": false,
+      "icone": 0,
+      "secrete": false,
+      "depart": true,
+      "obtention": "depart",
+      "active": true
+    },
+    {
+      "id": "distiller_vitale",
+      "nom": "Essence vitale",
+      "description": "Quelques gouttes suffisent à redresser une fleur fanée.",
+      "categorie": "preparation",
+      "station": "distillateur",
+      "niveauStation": 1,
+      "rang": 1,
+      "secondes": 40,
+      "rarete": 1,
+      "valeur": 9,
+      "xp": 4,
+      "ingredients": {
+        "herbe_sechee": 2,
+        "minecraft:sugar": 1
+      },
+      "resultat": "essence_vitale",
+      "nombre": 1,
+      "effets": [],
+      "purifie": false,
+      "icone": 0,
+      "secrete": false,
+      "depart": true,
+      "obtention": "depart",
+      "active": true
+    },
+    {
+      "id": "distiller_ardente",
+      "nom": "Essence ardente",
+      "description": "À conserver loin du bois et des rideaux.",
+      "categorie": "preparation",
+      "station": "distillateur",
+      "niveauStation": 1,
+      "rang": 2,
+      "secondes": 60,
+      "rarete": 1,
+      "valeur": 14,
+      "xp": 5,
+      "ingredients": {
+        "minecraft:blaze_powder": 1,
+        "racine_sechee": 1
+      },
+      "resultat": "essence_ardente",
+      "nombre": 1,
+      "effets": [],
+      "purifie": false,
+      "icone": 0,
+      "secrete": false,
+      "depart": true,
+      "obtention": "depart",
+      "active": true
+    },
+    {
+      "id": "distiller_lunaire",
+      "nom": "Essence lunaire",
+      "description": "Elle s'éclaire quand la nuit tombe.",
+      "categorie": "preparation",
+      "station": "distillateur",
+      "niveauStation": 1,
+      "rang": 2,
+      "secondes": 60,
+      "rarete": 1,
+      "valeur": 16,
+      "xp": 5,
+      "ingredients": {
+        "petales_lunaires": 2,
+        "minecraft:glow_ink_sac": 1
+      },
+      "resultat": "essence_lunaire",
+      "nombre": 1,
+      "effets": [],
+      "purifie": false,
+      "icone": 0,
+      "secrete": false,
+      "depart": true,
+      "obtention": "depart",
+      "active": true
+    },
+    {
+      "id": "distiller_ombre",
+      "nom": "Essence d'ombre",
+      "description": "Le flacon paraît vide, et pourtant il pèse.",
+      "categorie": "preparation",
+      "station": "distillateur",
+      "niveauStation": 1,
+      "rang": 3,
+      "secondes": 120,
+      "rarete": 2,
+      "valeur": 30,
+      "xp": 8,
+      "ingredients": {
+        "champignon_spectral": 1,
+        "minecraft:ink_sac": 2
+      },
+      "resultat": "essence_d_ombre",
+      "nombre": 1,
+      "effets": [],
+      "purifie": false,
+      "icone": 0,
+      "secrete": false,
+      "depart": true,
+      "obtention": "depart",
+      "active": true
+    },
+    {
+      "id": "infuser_apaisante",
+      "nom": "Infusion apaisante",
+      "description": "Un parfum de lavande qui fait baisser la voix. Les plantes mijotent seules : tu peux partir et revenir.",
+      "categorie": "infusion",
+      "station": "chaudron_alchimique",
+      "niveauStation": 1,
+      "rang": 1,
+      "secondes": 300,
+      "rarete": 0,
+      "valeur": 8,
+      "xp": 5,
+      "ingredients": {
+        "minecraft:water_bucket": 1,
+        "minecraft:glass_bottle": 3,
+        "camomille": 2,
+        "lavande": 2
+      },
+      "resultat": "infusion_apaisante",
+      "nombre": 3,
+      "effets": [],
+      "purifie": false,
+      "icone": 0,
+      "secrete": false,
+      "depart": true,
+      "obtention": "depart",
+      "active": true,
+      "tempsFixe": true
+    },
+    {
+      "id": "infuser_purifiante",
+      "nom": "Infusion purifiante",
+      "description": "Claire comme une eau de source. Les plantes mijotent seules : tu peux partir et revenir.",
+      "categorie": "infusion",
+      "station": "chaudron_alchimique",
+      "niveauStation": 1,
+      "rang": 1,
+      "secondes": 300,
+      "rarete": 0,
+      "valeur": 8,
+      "xp": 5,
+      "ingredients": {
+        "minecraft:water_bucket": 1,
+        "minecraft:glass_bottle": 3,
+        "sauge": 2,
+        "millepertuis": 1
+      },
+      "resultat": "infusion_purifiante",
+      "nombre": 3,
+      "effets": [],
+      "purifie": false,
+      "icone": 0,
+      "secrete": false,
+      "depart": true,
+      "obtention": "depart",
+      "active": true,
+      "tempsFixe": true
+    },
+    {
+      "id": "infuser_cicatrisante",
+      "nom": "Infusion cicatrisante",
+      "description": "Épaisse, un peu amère, et souveraine sur les plaies. Les plantes mijotent seules : tu peux partir et revenir.",
+      "categorie": "infusion",
+      "station": "chaudron_alchimique",
+      "niveauStation": 1,
+      "rang": 1,
+      "secondes": 300,
+      "rarete": 0,
+      "valeur": 8,
+      "xp": 5,
+      "ingredients": {
+        "minecraft:water_bucket": 1,
+        "minecraft:glass_bottle": 3,
+        "achillee": 2,
+        "consoude": 2
+      },
+      "resultat": "infusion_cicatrisante",
+      "nombre": 3,
+      "effets": [],
+      "purifie": false,
+      "icone": 0,
+      "secrete": false,
+      "depart": true,
+      "obtention": "depart",
+      "active": true,
+      "tempsFixe": true
+    },
+    {
+      "id": "infuser_fortifiante",
+      "nom": "Infusion fortifiante",
+      "description": "Elle réchauffe jusqu'au bout des doigts. Les plantes mijotent seules : tu peux partir et revenir.",
+      "categorie": "infusion",
+      "station": "chaudron_alchimique",
+      "niveauStation": 1,
+      "rang": 1,
+      "secondes": 300,
+      "rarete": 0,
+      "valeur": 8,
+      "xp": 5,
+      "ingredients": {
+        "minecraft:water_bucket": 1,
+        "minecraft:glass_bottle": 3,
+        "ortie_royale": 2,
+        "romarin": 2
+      },
+      "resultat": "infusion_fortifiante",
+      "nombre": 3,
+      "effets": [],
+      "purifie": false,
+      "icone": 0,
+      "secrete": false,
+      "depart": true,
+      "obtention": "depart",
+      "active": true,
+      "tempsFixe": true
+    },
+    {
+      "id": "infuser_fraiche",
+      "nom": "Infusion fraîche",
+      "description": "On respire mieux rien qu'à la sentir. Les plantes mijotent seules : tu peux partir et revenir.",
+      "categorie": "infusion",
+      "station": "chaudron_alchimique",
+      "niveauStation": 1,
+      "rang": 1,
+      "secondes": 300,
+      "rarete": 0,
+      "valeur": 8,
+      "xp": 5,
+      "ingredients": {
+        "minecraft:water_bucket": 1,
+        "minecraft:glass_bottle": 3,
+        "menthe_sauvage": 2,
+        "thym_des_pierres": 1
+      },
+      "resultat": "infusion_fraiche",
+      "nombre": 3,
+      "effets": [],
+      "purifie": false,
+      "icone": 0,
+      "secrete": false,
+      "depart": true,
+      "obtention": "depart",
+      "active": true,
+      "tempsFixe": true
+    },
+    {
+      "id": "infuser_nocturne",
+      "nom": "Infusion nocturne",
+      "description": "À préparer quand les autres dorment. Les plantes mijotent seules : tu peux partir et revenir.",
+      "categorie": "infusion",
+      "station": "chaudron_alchimique",
+      "niveauStation": 1,
+      "rang": 2,
+      "secondes": 300,
+      "rarete": 0,
+      "valeur": 8,
+      "xp": 5,
+      "ingredients": {
+        "minecraft:water_bucket": 1,
+        "minecraft:glass_bottle": 3,
+        "valeriane": 1,
+        "fleur_lunaire": 1
+      },
+      "resultat": "infusion_nocturne",
+      "nombre": 3,
+      "effets": [],
+      "purifie": false,
+      "icone": 0,
+      "secrete": false,
+      "depart": true,
+      "obtention": "depart",
+      "active": true,
+      "tempsFixe": true
+    },
+    {
+      "id": "serpe_fer",
+      "nom": "Serpe de fer",
+      "description": "Nécessaire pour cueillir les plantes délicates.",
+      "categorie": "equipement",
+      "station": "etabli_alchimique",
+      "niveauStation": 1,
+      "rang": 1,
+      "secondes": 15,
+      "rarete": 0,
+      "valeur": 10,
+      "xp": 0,
+      "ingredients": {
+        "minecraft:iron_ingot": 2,
+        "minecraft:stick": 1
+      },
+      "resultat": "serpe_fer",
+      "nombre": 1,
+      "effets": [],
+      "purifie": false,
+      "icone": 0,
+      "secrete": false,
+      "depart": true,
+      "obtention": "depart",
+      "active": true
+    },
+    {
+      "id": "serpe_doree",
+      "nom": "Serpe dorée",
+      "description": "Cueille le champignon spectral et améliore la qualité des récoltes.",
+      "categorie": "equipement",
+      "station": "etabli_alchimique",
+      "niveauStation": 1,
+      "rang": 3,
+      "secondes": 60,
+      "rarete": 2,
+      "valeur": 60,
+      "xp": 0,
+      "ingredients": {
+        "minecraft:gold_ingot": 3,
+        "cristal_arcanique": 1,
+        "minecraft:stick": 1
+      },
+      "resultat": "serpe_doree",
+      "nombre": 1,
+      "effets": [],
+      "purifie": false,
+      "icone": 0,
+      "secrete": false,
+      "depart": true,
+      "obtention": "depart",
+      "active": true
+    },
+    {
+      "id": "table_recherche",
+      "nom": "Table de recherche",
+      "description": "Pour combiner, tester et découvrir.",
+      "categorie": "equipement",
+      "station": "etabli_alchimique",
+      "niveauStation": 1,
+      "rang": 1,
+      "secondes": 30,
+      "rarete": 0,
+      "valeur": 25,
+      "xp": 0,
+      "ingredients": {
+        "minecraft:oak_planks": 4,
+        "minecraft:book": 1,
+        "minecraft:feather": 1
+      },
+      "resultat": "table_recherche",
+      "nombre": 1,
+      "effets": [],
+      "purifie": false,
+      "icone": 0,
+      "secrete": false,
+      "depart": true,
+      "obtention": "depart",
+      "active": true
+    },
+    {
+      "id": "sechoir",
+      "nom": "Séchoir à plantes",
+      "description": "Transforme les plantes fraîches.",
+      "categorie": "equipement",
+      "station": "etabli_alchimique",
+      "niveauStation": 1,
+      "rang": 1,
+      "secondes": 20,
+      "rarete": 0,
+      "valeur": 12,
+      "xp": 0,
+      "ingredients": {
+        "minecraft:stick": 6,
+        "minecraft:string": 4
+      },
+      "resultat": "sechoir",
+      "nombre": 1,
+      "effets": [],
+      "purifie": false,
+      "icone": 0,
+      "secrete": false,
+      "depart": true,
+      "obtention": "depart",
+      "active": true
+    },
+    {
+      "id": "distillateur",
+      "nom": "Distillateur",
+      "description": "Extrait les essences.",
+      "categorie": "equipement",
+      "station": "etabli_alchimique",
+      "niveauStation": 1,
+      "rang": 1,
+      "secondes": 30,
+      "rarete": 0,
+      "valeur": 30,
+      "xp": 0,
+      "ingredients": {
+        "minecraft:copper_ingot": 5,
+        "minecraft:glass": 3
+      },
+      "resultat": "distillateur",
+      "nombre": 1,
+      "effets": [],
+      "purifie": false,
+      "icone": 0,
+      "secrete": false,
+      "depart": true,
+      "obtention": "depart",
+      "active": true
+    },
+    {
+      "id": "chaudron",
+      "nom": "Chaudron alchimique",
+      "description": "Pour les potions avancées.",
+      "categorie": "equipement",
+      "station": "etabli_alchimique",
+      "niveauStation": 1,
+      "rang": 1,
+      "secondes": 40,
+      "rarete": 1,
+      "valeur": 45,
+      "xp": 0,
+      "ingredients": {
+        "minecraft:cauldron": 1,
+        "minecraft:copper_ingot": 4,
+        "minecraft:amethyst_shard": 2
+      },
+      "resultat": "chaudron_alchimique",
+      "nombre": 1,
+      "effets": [],
+      "purifie": false,
+      "icone": 0,
+      "secrete": false,
+      "depart": true,
+      "obtention": "depart",
+      "active": true
+    },
+    {
+      "id": "etagere",
+      "nom": "Étagère alchimique",
+      "description": "27 cases, puis 45 et 54 une fois améliorée.",
+      "categorie": "equipement",
+      "station": "etabli_alchimique",
+      "niveauStation": 1,
+      "rang": 1,
+      "secondes": 20,
+      "rarete": 0,
+      "valeur": 15,
+      "xp": 0,
+      "ingredients": {
+        "minecraft:oak_planks": 6,
+        "minecraft:iron_nugget": 4
+      },
+      "resultat": "etagere_alchimique",
+      "nombre": 1,
+      "effets": [],
+      "purifie": false,
+      "icone": 0,
+      "secrete": false,
+      "depart": true,
+      "obtention": "depart",
+      "active": true
+    },
+    {
+      "id": "alambic",
+      "nom": "Alambic avancé",
+      "description": "Seul appareil capable de contenir les potions mystérieuses.",
+      "categorie": "equipement",
+      "station": "etabli_alchimique",
+      "niveauStation": 1,
+      "rang": 3,
+      "secondes": 120,
+      "rarete": 2,
+      "valeur": 150,
+      "xp": 0,
+      "ingredients": {
+        "minecraft:brewing_stand": 1,
+        "minecraft:gold_ingot": 4,
+        "cristal_arcanique": 2
+      },
+      "resultat": "alambic_avance",
+      "nombre": 1,
+      "effets": [],
+      "purifie": false,
+      "icone": 0,
+      "secrete": false,
+      "depart": true,
+      "obtention": "depart",
+      "active": true
+    },
+    {
+      "id": "kit_2",
+      "nom": "Nécessaire d'argent",
+      "description": "Élève un équipement au niveau 2.",
+      "categorie": "equipement",
+      "station": "etabli_alchimique",
+      "niveauStation": 1,
+      "rang": 3,
+      "secondes": 90,
+      "rarete": 2,
+      "valeur": 120,
+      "xp": 0,
+      "ingredients": {
+        "minecraft:iron_ingot": 6,
+        "minecraft:copper_ingot": 6,
+        "cristal_arcanique": 1
+      },
+      "resultat": "kit_niveau_2",
+      "nombre": 1,
+      "effets": [],
+      "purifie": false,
+      "icone": 0,
+      "secrete": false,
+      "depart": true,
+      "obtention": "depart",
+      "active": true
+    },
+    {
+      "id": "kit_3",
+      "nom": "Nécessaire d'or",
+      "description": "Élève un équipement du niveau 2 au niveau 3.",
+      "categorie": "equipement",
+      "station": "etabli_alchimique",
+      "niveauStation": 1,
+      "rang": 5,
+      "secondes": 240,
+      "rarete": 3,
+      "valeur": 400,
+      "xp": 0,
+      "ingredients": {
+        "minecraft:gold_ingot": 8,
+        "minecraft:diamond": 2,
+        "cristal_arcanique": 4
+      },
+      "resultat": "kit_niveau_3",
+      "nombre": 1,
+      "effets": [],
+      "purifie": false,
+      "icone": 0,
+      "secrete": false,
+      "depart": true,
+      "obtention": "depart",
+      "active": true
+    },
+    {
+      "id": "notes",
+      "nom": "Notes de recherche",
+      "description": "Servent à étudier les variantes des potions maîtrisées.",
+      "categorie": "equipement",
+      "station": "etabli_alchimique",
+      "niveauStation": 1,
+      "rang": 1,
+      "secondes": 20,
+      "rarete": 0,
+      "valeur": 6,
+      "xp": 0,
+      "ingredients": {
+        "minecraft:paper": 3,
+        "minecraft:ink_sac": 1,
+        "minecraft:feather": 1
+      },
+      "resultat": "notes_de_recherche",
+      "nombre": 1,
+      "effets": [],
+      "purifie": false,
+      "icone": 0,
+      "secrete": false,
+      "depart": true,
+      "obtention": "depart",
+      "active": true
+    },
+    {
+      "id": "tisane_camomille",
+      "nom": "Tisane de camomille",
+      "description": "Le premier remède qu'on apprend, et souvent le dernier qu'on oublie.",
+      "categorie": "medicinale",
+      "station": "etabli_alchimique",
+      "niveauStation": 1,
+      "rang": 1,
+      "secondes": 25,
+      "rarete": 0,
+      "valeur": 9,
+      "xp": 8,
+      "ingredients": {
+        "minecraft:glass_bottle": 1,
+        "camomille": 2,
+        "minecraft:honey_bottle": 1
+      },
+      "resultat": "",
+      "nombre": 1,
+      "effets": [
+        {
+          "effet": "minecraft:regeneration",
+          "niveau": 1,
+          "secondes": 8
+        }
+      ],
+      "purifie": false,
+      "icone": 19,
+      "secrete": false,
+      "depart": true,
+      "obtention": "depart",
+      "active": true,
+      "soigne": [
+        "minecraft:nausea"
+      ]
+    },
+    {
+      "id": "eau_lavande",
+      "nom": "Eau de lavande",
+      "description": "Quelques gouttes sur les tempes, et la peur s'éloigne.",
+      "categorie": "medicinale",
+      "station": "etabli_alchimique",
+      "niveauStation": 1,
+      "rang": 1,
+      "secondes": 25,
+      "rarete": 0,
+      "valeur": 9,
+      "xp": 8,
+      "ingredients": {
+        "minecraft:glass_bottle": 1,
+        "lavande": 2,
+        "minecraft:sugar": 1
+      },
+      "resultat": "",
+      "nombre": 1,
+      "effets": [
+        {
+          "effet": "minecraft:absorption",
+          "niveau": 1,
+          "secondes": 90
+        }
+      ],
+      "purifie": false,
+      "icone": 20,
+      "secrete": false,
+      "depart": true,
+      "obtention": "depart",
+      "active": true,
+      "soigne": []
+    },
+    {
+      "id": "infusion_sauge",
+      "nom": "Infusion de sauge",
+      "description": "Qui a de la sauge au jardin a moins besoin du médecin.",
+      "categorie": "medicinale",
+      "station": "etabli_alchimique",
+      "niveauStation": 1,
+      "rang": 1,
+      "secondes": 25,
+      "rarete": 0,
+      "valeur": 9,
+      "xp": 8,
+      "ingredients": {
+        "minecraft:glass_bottle": 1,
+        "sauge": 2,
+        "minecraft:charcoal": 1
+      },
+      "resultat": "",
+      "nombre": 1,
+      "effets": [
+        {
+          "effet": "minecraft:regeneration",
+          "niveau": 1,
+          "secondes": 5
+        }
+      ],
+      "purifie": false,
+      "icone": 21,
+      "secrete": false,
+      "depart": true,
+      "obtention": "depart",
+      "active": true,
+      "soigne": [
+        "minecraft:poison"
+      ]
+    },
+    {
+      "id": "sirop_menthe",
+      "nom": "Sirop de menthe",
+      "description": "Frais comme un ruisseau de montagne.",
+      "categorie": "medicinale",
+      "station": "etabli_alchimique",
+      "niveauStation": 1,
+      "rang": 1,
+      "secondes": 25,
+      "rarete": 0,
+      "valeur": 9,
+      "xp": 8,
+      "ingredients": {
+        "minecraft:glass_bottle": 1,
+        "menthe_sauvage": 2,
+        "minecraft:sugar": 2
+      },
+      "resultat": "",
+      "nombre": 1,
+      "effets": [
+        {
+          "effet": "minecraft:speed",
+          "niveau": 1,
+          "secondes": 60
+        }
+      ],
+      "purifie": false,
+      "icone": 22,
+      "secrete": false,
+      "depart": true,
+      "obtention": "depart",
+      "active": true,
+      "soigne": [
+        "minecraft:nausea"
+      ]
+    },
+    {
+      "id": "bouillon_ortie",
+      "nom": "Bouillon d'ortie",
+      "description": "Il pique la main, jamais la langue.",
+      "categorie": "medicinale",
+      "station": "etabli_alchimique",
+      "niveauStation": 1,
+      "rang": 1,
+      "secondes": 25,
+      "rarete": 0,
+      "valeur": 9,
+      "xp": 8,
+      "ingredients": {
+        "minecraft:glass_bottle": 1,
+        "ortie_royale": 2,
+        "minecraft:potato": 1
+      },
+      "resultat": "",
+      "nombre": 1,
+      "effets": [
+        {
+          "effet": "minecraft:strength",
+          "niveau": 1,
+          "secondes": 30
+        }
+      ],
+      "purifie": false,
+      "icone": 23,
+      "secrete": false,
+      "depart": false,
+      "obtention": "recherche",
+      "active": true,
+      "soigne": [
+        "minecraft:weakness"
+      ]
+    },
+    {
+      "id": "cataplasme_achillee",
+      "nom": "Remède d'achillée",
+      "description": "Les soldats la nomment l'herbe aux coupures.",
+      "categorie": "medicinale",
+      "station": "etabli_alchimique",
+      "niveauStation": 1,
+      "rang": 1,
+      "secondes": 25,
+      "rarete": 0,
+      "valeur": 9,
+      "xp": 8,
+      "ingredients": {
+        "minecraft:glass_bottle": 1,
+        "achillee": 2,
+        "minecraft:wheat": 2
+      },
+      "resultat": "",
+      "nombre": 1,
+      "effets": [
+        {
+          "effet": "minecraft:instant_health",
+          "niveau": 1,
+          "secondes": 0
+        }
+      ],
+      "purifie": false,
+      "icone": 24,
+      "secrete": false,
+      "depart": false,
+      "obtention": "recherche",
+      "active": true,
+      "soigne": [
+        "minecraft:wither"
+      ]
+    },
+    {
+      "id": "sirop_thym",
+      "nom": "Sirop de thym",
+      "description": "Une gorgée, et la poitrine s'ouvre.",
+      "categorie": "medicinale",
+      "station": "etabli_alchimique",
+      "niveauStation": 1,
+      "rang": 1,
+      "secondes": 25,
+      "rarete": 0,
+      "valeur": 9,
+      "xp": 8,
+      "ingredients": {
+        "minecraft:glass_bottle": 1,
+        "thym_des_pierres": 2,
+        "minecraft:sweet_berries": 1
+      },
+      "resultat": "",
+      "nombre": 1,
+      "effets": [
+        {
+          "effet": "minecraft:water_breathing",
+          "niveau": 1,
+          "secondes": 60
+        }
+      ],
+      "purifie": false,
+      "icone": 25,
+      "secrete": false,
+      "depart": false,
+      "obtention": "recherche",
+      "active": true,
+      "soigne": [
+        "minecraft:poison"
+      ]
+    },
+    {
+      "id": "vin_romarin",
+      "nom": "Vin de romarin",
+      "description": "Les archers en boivent avant les tournois.",
+      "categorie": "medicinale",
+      "station": "etabli_alchimique",
+      "niveauStation": 1,
+      "rang": 1,
+      "secondes": 25,
+      "rarete": 0,
+      "valeur": 9,
+      "xp": 8,
+      "ingredients": {
+        "minecraft:glass_bottle": 1,
+        "romarin": 2,
+        "minecraft:apple": 1
+      },
+      "resultat": "",
+      "nombre": 1,
+      "effets": [
+        {
+          "effet": "precision",
+          "niveau": 1,
+          "secondes": 75
+        }
+      ],
+      "purifie": false,
+      "icone": 26,
+      "secrete": false,
+      "depart": false,
+      "obtention": "recherche",
+      "active": true,
+      "soigne": []
+    },
+    {
+      "id": "onguent_consoude",
+      "nom": "Élixir de consoude",
+      "description": "On l'appelle aussi l'herbe aux os cassés.",
+      "categorie": "medicinale",
+      "station": "etabli_alchimique",
+      "niveauStation": 1,
+      "rang": 1,
+      "secondes": 25,
+      "rarete": 0,
+      "valeur": 9,
+      "xp": 8,
+      "ingredients": {
+        "minecraft:glass_bottle": 1,
+        "consoude": 2,
+        "minecraft:bone_meal": 2
+      },
+      "resultat": "",
+      "nombre": 1,
+      "effets": [
+        {
+          "effet": "minecraft:regeneration",
+          "niveau": 1,
+          "secondes": 18
+        }
+      ],
+      "purifie": false,
+      "icone": 27,
+      "secrete": false,
+      "depart": false,
+      "obtention": "recherche",
+      "active": true,
+      "soigne": []
+    },
+    {
+      "id": "huile_millepertuis",
+      "nom": "Huile de millepertuis",
+      "description": "Cueilli à la Saint-Jean, il garde le soleil en lui.",
+      "categorie": "medicinale",
+      "station": "etabli_alchimique",
+      "niveauStation": 1,
+      "rang": 1,
+      "secondes": 25,
+      "rarete": 0,
+      "valeur": 9,
+      "xp": 8,
+      "ingredients": {
+        "minecraft:glass_bottle": 1,
+        "millepertuis": 2,
+        "minecraft:sunflower": 1
+      },
+      "resultat": "",
+      "nombre": 1,
+      "effets": [
+        {
+          "effet": "minecraft:fire_resistance",
+          "niveau": 1,
+          "secondes": 60
+        }
+      ],
+      "purifie": false,
+      "icone": 28,
+      "secrete": false,
+      "depart": false,
+      "obtention": "recherche",
+      "active": true,
+      "soigne": []
+    },
+    {
+      "id": "decoction_valeriane",
+      "nom": "Décoction de valériane",
+      "description": "Les chats la suivent, les insomniaques la vénèrent.",
+      "categorie": "medicinale",
+      "station": "etabli_alchimique",
+      "niveauStation": 1,
+      "rang": 2,
+      "secondes": 45,
+      "rarete": 1,
+      "valeur": 22,
+      "xp": 14,
+      "ingredients": {
+        "minecraft:glass_bottle": 1,
+        "valeriane": 2,
+        "infusion_apaisante": 1,
+        "minecraft:oak_leaves": 2
+      },
+      "resultat": "",
+      "nombre": 1,
+      "effets": [
+        {
+          "effet": "minecraft:resistance",
+          "niveau": 1,
+          "secondes": 30
+        }
+      ],
+      "purifie": false,
+      "icone": 29,
+      "secrete": false,
+      "depart": false,
+      "obtention": "recherche",
+      "active": true,
+      "soigne": [
+        "minecraft:mining_fatigue"
+      ]
+    },
+    {
+      "id": "baume_arnica",
+      "nom": "Remède d'arnica",
+      "description": "Après la chute, avant les bleus.",
+      "categorie": "medicinale",
+      "station": "etabli_alchimique",
+      "niveauStation": 1,
+      "rang": 2,
+      "secondes": 45,
+      "rarete": 1,
+      "valeur": 22,
+      "xp": 14,
+      "ingredients": {
+        "minecraft:glass_bottle": 1,
+        "arnica": 2,
+        "minecraft:honeycomb": 1
+      },
+      "resultat": "",
+      "nombre": 1,
+      "effets": [
+        {
+          "effet": "minecraft:resistance",
+          "niveau": 1,
+          "secondes": 40
+        }
+      ],
+      "purifie": false,
+      "icone": 30,
+      "secrete": false,
+      "depart": false,
+      "obtention": "recherche",
+      "active": true,
+      "soigne": [
+        "minecraft:slowness"
+      ]
+    },
+    {
+      "id": "amer_gentiane",
+      "nom": "Amer de gentiane",
+      "description": "Amer à faire pleurer un nain.",
+      "categorie": "medicinale",
+      "station": "etabli_alchimique",
+      "niveauStation": 1,
+      "rang": 2,
+      "secondes": 45,
+      "rarete": 1,
+      "valeur": 22,
+      "xp": 14,
+      "ingredients": {
+        "minecraft:glass_bottle": 1,
+        "gentiane": 2,
+        "minecraft:beetroot": 1
+      },
+      "resultat": "",
+      "nombre": 1,
+      "effets": [
+        {
+          "effet": "minecraft:saturation",
+          "niveau": 5,
+          "secondes": 0
+        }
+      ],
+      "purifie": false,
+      "icone": 31,
+      "secrete": false,
+      "depart": false,
+      "obtention": "recherche",
+      "active": true,
+      "soigne": [
+        "minecraft:hunger"
+      ]
+    },
+    {
+      "id": "cordial_angelique",
+      "nom": "Cordial d'angélique",
+      "description": "Un ange, dit-on, en montra l'usage pendant la peste.",
+      "categorie": "medicinale",
+      "station": "chaudron_alchimique",
+      "niveauStation": 1,
+      "rang": 2,
+      "secondes": 45,
+      "rarete": 1,
+      "valeur": 22,
+      "xp": 14,
+      "ingredients": {
+        "minecraft:glass_bottle": 1,
+        "angelique": 2,
+        "infusion_apaisante": 1,
+        "minecraft:glow_berries": 1
+      },
+      "resultat": "",
+      "nombre": 1,
+      "effets": [
+        {
+          "effet": "minecraft:absorption",
+          "niveau": 2,
+          "secondes": 75
+        }
+      ],
+      "purifie": false,
+      "icone": 32,
+      "secrete": false,
+      "depart": false,
+      "obtention": "recherche",
+      "active": true,
+      "soigne": []
+    },
+    {
+      "id": "gel_aloes",
+      "nom": "Suc d'aloès",
+      "description": "Le désert cache l'eau dans ses feuilles.",
+      "categorie": "medicinale",
+      "station": "etabli_alchimique",
+      "niveauStation": 1,
+      "rang": 2,
+      "secondes": 45,
+      "rarete": 1,
+      "valeur": 22,
+      "xp": 14,
+      "ingredients": {
+        "minecraft:glass_bottle": 1,
+        "aloes": 2,
+        "minecraft:cactus": 1
+      },
+      "resultat": "",
+      "nombre": 1,
+      "effets": [
+        {
+          "effet": "minecraft:fire_resistance",
+          "niveau": 1,
+          "secondes": 120
+        }
+      ],
+      "purifie": false,
+      "icone": 33,
+      "secrete": false,
+      "depart": false,
+      "obtention": "recherche",
+      "active": true,
+      "soigne": []
+    },
+    {
+      "id": "eau_genevrier",
+      "nom": "Eau de genévrier",
+      "description": "On en brûlait dans les maisons, par temps de peste.",
+      "categorie": "medicinale",
+      "station": "chaudron_alchimique",
+      "niveauStation": 1,
+      "rang": 2,
+      "secondes": 45,
+      "rarete": 1,
+      "valeur": 22,
+      "xp": 14,
+      "ingredients": {
+        "minecraft:glass_bottle": 1,
+        "genevrier": 2,
+        "infusion_purifiante": 1,
+        "minecraft:spruce_leaves": 2
+      },
+      "resultat": "",
+      "nombre": 1,
+      "effets": [
+        {
+          "effet": "minecraft:resistance",
+          "niveau": 1,
+          "secondes": 25
+        }
+      ],
+      "purifie": false,
+      "icone": 34,
+      "secrete": false,
+      "depart": false,
+      "obtention": "recherche",
+      "active": true,
+      "soigne": [
+        "minecraft:wither",
+        "minecraft:poison"
+      ]
+    },
+    {
+      "id": "potion_marins",
+      "nom": "Potion des marins",
+      "description": "Aucun capitaine ne largue les amarres sans elle.",
+      "categorie": "medicinale",
+      "station": "chaudron_alchimique",
+      "niveauStation": 1,
+      "rang": 2,
+      "secondes": 45,
+      "rarete": 1,
+      "valeur": 22,
+      "xp": 14,
+      "ingredients": {
+        "minecraft:glass_bottle": 1,
+        "criste_marine": 2,
+        "infusion_fraiche": 1,
+        "minecraft:dried_kelp": 2
+      },
+      "resultat": "",
+      "nombre": 1,
+      "effets": [
+        {
+          "effet": "minecraft:water_breathing",
+          "niveau": 1,
+          "secondes": 120
+        }
+      ],
+      "purifie": false,
+      "icone": 35,
+      "secrete": false,
+      "depart": false,
+      "obtention": "recherche",
+      "active": true,
+      "soigne": [
+        "minecraft:hunger"
+      ]
+    },
+    {
+      "id": "eau_iris",
+      "nom": "Eau d'iris",
+      "description": "L'eau ne résiste plus à celui qui en a bu.",
+      "categorie": "medicinale",
+      "station": "chaudron_alchimique",
+      "niveauStation": 1,
+      "rang": 2,
+      "secondes": 45,
+      "rarete": 1,
+      "valeur": 22,
+      "xp": 14,
+      "ingredients": {
+        "minecraft:glass_bottle": 1,
+        "iris_des_marais": 2,
+        "minecraft:lily_pad": 1
+      },
+      "resultat": "",
+      "nombre": 1,
+      "effets": [
+        {
+          "effet": "minecraft:dolphins_grace",
+          "niveau": 1,
+          "secondes": 50
+        }
+      ],
+      "purifie": false,
+      "icone": 36,
+      "secrete": false,
+      "depart": false,
+      "obtention": "recherche",
+      "active": true,
+      "soigne": []
+    },
+    {
+      "id": "elixir_digitale",
+      "nom": "Élixir de digitale",
+      "description": "Une goutte sauve, dix emportent.",
+      "categorie": "medicinale",
+      "station": "chaudron_alchimique",
+      "niveauStation": 1,
+      "rang": 2,
+      "secondes": 45,
+      "rarete": 2,
+      "valeur": 22,
+      "xp": 14,
+      "ingredients": {
+        "minecraft:glass_bottle": 1,
+        "digitale": 2,
+        "infusion_fortifiante": 1,
+        "minecraft:poppy": 1
+      },
+      "resultat": "",
+      "nombre": 1,
+      "effets": [
+        {
+          "effet": "vitalite",
+          "niveau": 1,
+          "secondes": 180
+        }
+      ],
+      "purifie": false,
+      "icone": 37,
+      "secrete": false,
+      "depart": false,
+      "obtention": "recherche",
+      "active": true,
+      "soigne": []
+    },
+    {
+      "id": "collyre_belladone",
+      "nom": "Collyre de belladone",
+      "description": "Les belles dames s'en mettaient au coin des yeux.",
+      "categorie": "medicinale",
+      "station": "chaudron_alchimique",
+      "niveauStation": 1,
+      "rang": 3,
+      "secondes": 75,
+      "rarete": 2,
+      "valeur": 45,
+      "xp": 20,
+      "ingredients": {
+        "minecraft:glass_bottle": 1,
+        "belladone": 2,
+        "infusion_purifiante": 1,
+        "minecraft:golden_carrot": 1
+      },
+      "resultat": "",
+      "nombre": 1,
+      "effets": [
+        {
+          "effet": "minecraft:night_vision",
+          "niveau": 1,
+          "secondes": 180
+        }
+      ],
+      "purifie": false,
+      "icone": 38,
+      "secrete": false,
+      "depart": false,
+      "obtention": "recherche",
+      "active": true,
+      "soigne": [
+        "minecraft:blindness",
+        "minecraft:darkness"
+      ]
+    },
+    {
+      "id": "tonique_ginseng",
+      "nom": "Tonique de ginseng",
+      "description": "Les mineurs le paient plus cher que le charbon.",
+      "categorie": "medicinale",
+      "station": "chaudron_alchimique",
+      "niveauStation": 1,
+      "rang": 3,
+      "secondes": 75,
+      "rarete": 2,
+      "valeur": 45,
+      "xp": 20,
+      "ingredients": {
+        "minecraft:glass_bottle": 1,
+        "ginseng": 2,
+        "infusion_fortifiante": 1,
+        "minecraft:cocoa_beans": 1
+      },
+      "resultat": "",
+      "nombre": 1,
+      "effets": [
+        {
+          "effet": "minecraft:haste",
+          "niveau": 1,
+          "secondes": 150
+        }
+      ],
+      "purifie": false,
+      "icone": 39,
+      "secrete": false,
+      "depart": false,
+      "obtention": "recherche",
+      "active": true,
+      "soigne": [
+        "minecraft:mining_fatigue"
+      ]
+    },
+    {
+      "id": "liqueur_edelweiss",
+      "nom": "Liqueur d'edelweiss",
+      "description": "On ne l'offre qu'après l'avoir cueillie soi-même.",
+      "categorie": "medicinale",
+      "station": "chaudron_alchimique",
+      "niveauStation": 1,
+      "rang": 3,
+      "secondes": 75,
+      "rarete": 2,
+      "valeur": 45,
+      "xp": 20,
+      "ingredients": {
+        "minecraft:glass_bottle": 1,
+        "edelweiss": 2,
+        "minecraft:snowball": 2
+      },
+      "resultat": "",
+      "nombre": 1,
+      "effets": [
+        {
+          "effet": "minecraft:jump_boost",
+          "niveau": 1,
+          "secondes": 90
+        },
+        {
+          "effet": "minecraft:speed",
+          "niveau": 1,
+          "secondes": 60
+        }
+      ],
+      "purifie": false,
+      "icone": 40,
+      "secrete": false,
+      "depart": false,
+      "obtention": "recherche",
+      "active": true,
+      "soigne": [
+        "minecraft:slowness"
+      ]
+    },
+    {
+      "id": "teinture_lichen",
+      "nom": "Teinture de lichen",
+      "description": "Il pousse d'un doigt par siècle, et s'en vante.",
+      "categorie": "medicinale",
+      "station": "chaudron_alchimique",
+      "niveauStation": 1,
+      "rang": 3,
+      "secondes": 75,
+      "rarete": 2,
+      "valeur": 45,
+      "xp": 20,
+      "ingredients": {
+        "minecraft:glass_bottle": 1,
+        "lichen_de_givre": 2,
+        "minecraft:feather": 1
+      },
+      "resultat": "",
+      "nombre": 1,
+      "effets": [
+        {
+          "effet": "minecraft:slow_falling",
+          "niveau": 1,
+          "secondes": 90
+        }
+      ],
+      "purifie": false,
+      "icone": 41,
+      "secrete": false,
+      "depart": false,
+      "obtention": "recherche",
+      "active": true,
+      "soigne": []
+    },
+    {
+      "id": "parfum_orchidee",
+      "nom": "Essence d'orchidée",
+      "description": "Elle ne fleurit que pour ceux qui ne la cherchent plus.",
+      "categorie": "medicinale",
+      "station": "chaudron_alchimique",
+      "niveauStation": 1,
+      "rang": 4,
+      "secondes": 150,
+      "rarete": 3,
+      "valeur": 95,
+      "xp": 32,
+      "ingredients": {
+        "minecraft:glass_bottle": 1,
+        "orchidee_de_brume": 1,
+        "minecraft:pink_petals": 2
+      },
+      "resultat": "",
+      "nombre": 1,
+      "effets": [
+        {
+          "effet": "minecraft:luck",
+          "niveau": 1,
+          "secondes": 300
+        }
+      ],
+      "purifie": false,
+      "icone": 42,
+      "secrete": false,
+      "depart": false,
+      "obtention": "recherche",
+      "active": true,
+      "soigne": []
+    },
+    {
+      "id": "philtre_mandragore",
+      "nom": "Philtre de mandragore",
+      "description": "Bouche-toi les oreilles avant de tirer.",
+      "categorie": "medicinale",
+      "station": "chaudron_alchimique",
+      "niveauStation": 1,
+      "rang": 4,
+      "secondes": 150,
+      "rarete": 3,
+      "valeur": 95,
+      "xp": 32,
+      "ingredients": {
+        "minecraft:glass_bottle": 1,
+        "mandragore": 1,
+        "infusion_fortifiante": 1,
+        "minecraft:rotten_flesh": 1
+      },
+      "resultat": "",
+      "nombre": 1,
+      "effets": [
+        {
+          "effet": "minecraft:strength",
+          "niveau": 1,
+          "secondes": 120
+        },
+        {
+          "effet": "minecraft:resistance",
+          "niveau": 1,
+          "secondes": 60
+        }
+      ],
+      "purifie": false,
+      "icone": 43,
+      "secrete": false,
+      "depart": false,
+      "obtention": "recherche",
+      "active": true,
+      "soigne": [
+        "minecraft:weakness",
+        "minecraft:slowness"
+      ]
+    }
+  ]
+}

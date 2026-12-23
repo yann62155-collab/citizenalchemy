@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "citizenalchemy:item/iris_des_marais"
+  }
+}

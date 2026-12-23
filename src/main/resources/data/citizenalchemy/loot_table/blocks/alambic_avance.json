@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "citizenalchemy:alambic_avance",
+          "functions": [
+            {
+              "function": "minecraft:copy_state",
+              "block": "citizenalchemy:alambic_avance",
+              "properties": [
+                "niveau"
+              ]
+            }
+          ]
+        }
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ]
+    }
+  ]
+}

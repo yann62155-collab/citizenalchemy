@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "citizenalchemy:chaudron_alchimique",
+          "functions": [
+            {
+              "function": "minecraft:copy_state",
+              "block": "citizenalchemy:chaudron_alchimique",
+              "properties": [
+                "niveau"
+              ]
+            }
+          ]
+        }
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "citizenalchemy:item/poudre_de_titan"
+  }
+}

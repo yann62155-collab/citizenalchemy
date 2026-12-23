@@ -1,0 +1,7 @@
+{
+  "parent": "citizenalchemy:block/distillateur_base",
+  "textures": {
+    "garn": "citizenalchemy:block/garniture_3",
+    "liquide": "citizenalchemy:block/liquide_actif"
+  }
+}
