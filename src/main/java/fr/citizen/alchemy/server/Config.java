@@ -1,7 +1,6 @@
 package fr.citizen.alchemy.server;
 
 import fr.citizen.alchemy.CitizenAlchemy;
-import fr.citizen.alchemy.api.Ecus;
 import fr.citizen.alchemy.core.Catalog;
 import fr.citizen.alchemy.core.Settings;
 import net.neoforged.fml.loading.FMLPaths;
@@ -26,7 +25,6 @@ public final class Config {
     private static Path dossier() { return FMLPaths.CONFIGDIR.get().resolve(CitizenAlchemy.MOD_ID); }
 
     public static void demarrer() {
-        Ecus.enregistrer("pieces", new PiecesPhysiques());
         String erreur = recharger();
         if (erreur == null) return;
         CitizenAlchemy.LOGGER.error("Configuration refusée ({}). Les valeurs d'origine sont utilisées, tes fichiers sont intacts.", erreur);

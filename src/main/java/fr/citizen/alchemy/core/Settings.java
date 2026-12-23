@@ -56,7 +56,7 @@ public final class Settings {
     }
 
     public Map<String, Boolean> fonctions = new LinkedHashMap<>(Map.of(
-            "recherche", true, "contrats", true, "semisNaturel", true, "butin", true, "enseignement", true));
+            "recherche", true, "semisNaturel", true, "butin", true, "enseignement", true));
 
     /** Métier de Citizen Métiers autorisé à pratiquer l'alchimie. */
     public String metier = "potionniste";
@@ -91,7 +91,6 @@ public final class Settings {
     public int craftsDemiXp = 10;
     public int craftsFaibleXp = 20;
     public int xpFabricationMaxParJour = 400;
-    public int xpContratMaxParJour = 200;
     public int xpDecouverte = 40;
     public int xpIndice = 6;
     public int xpMaitrise = 25;
@@ -108,20 +107,6 @@ public final class Settings {
     // --- laboratoire ---
     public int porteeLaboratoire = 8;
 
-    // --- contrats ---
-    public Map<String, Integer> pieces = new LinkedHashMap<>();
-    /** Fournisseur d'écus : "pieces" (pièces physiques) ou l'identifiant d'un pont enregistré par un autre mod. */
-    public String fournisseurEcus = "pieces";
-    public int contratsMaxParClient = 5;
-    public int contratsAcceptesMax = 5;
-    public int contratQuantiteMax = 256;
-    public int contratRecompenseMax = 1_000_000;
-    public int contratJoursMax = 14;
-    public int historiqueContrats = 200;
-    /** 0 = le royaume ne commande que par /alchemy admin contrat. Sinon, délai en heures entre deux commandes automatiques. */
-    public int contratRoyalHeures = 0;
-    public double contratRoyalMultiplicateur = 1.2;
-
     // --- récolte ---
     public Map<String, Plante> plantes = new LinkedHashMap<>();
     public List<Zone> zones = new ArrayList<>();
@@ -137,10 +122,6 @@ public final class Settings {
     public double multiplicateurEvenement = 2.0;
 
     public Settings() {
-        pieces.put("citizeneconomy:coin_platinum", 1000);
-        pieces.put("citizeneconomy:coin_gold", 100);
-        pieces.put("citizeneconomy:coin_silver", 10);
-        pieces.put("citizeneconomy:coin_bronze", 1);
         for (Plantes.Espece e : Plantes.TOUTES) {
             Plante p = new Plante();
             p.minutesRepousse = e.minutes();
@@ -182,8 +163,6 @@ public final class Settings {
         exiger(aleatoire >= 0 && multiplicateurTemps > 0, "aleatoire et multiplicateurTemps doivent être positifs");
         exiger(porteeLaboratoire >= 2 && porteeLaboratoire <= 16, "porteeLaboratoire : de 2 à 16");
         exiger(semisSecondes >= 1, "semisSecondes : au moins 1");
-        for (Map.Entry<String, Integer> p : pieces.entrySet())
-            exiger(p.getValue() != null && p.getValue() > 0, "pieces : valeur invalide pour " + p.getKey());
         for (Map.Entry<String, Plante> p : plantes.entrySet())
             exiger(p.getValue().minutesRepousse > 0 && p.getValue().recolteMin >= 0 && p.getValue().recolteMax >= p.getValue().recolteMin,
                     "plantes : valeurs invalides pour " + p.getKey());

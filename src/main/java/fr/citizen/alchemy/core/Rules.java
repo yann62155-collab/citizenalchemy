@@ -108,14 +108,6 @@ public final class Rules {
         return gain;
     }
 
-    public static int xpContrat(Settings s, PlayerData d, Recipe r, int quantite, long jour) {
-        d.nouveauJour(jour);
-        int voulu = 10 + quantite * Math.max(1, r.xp / 4);
-        int gain = Math.max(0, Math.min(voulu, s.xpContratMaxParJour - d.xpContratDuJour));
-        d.xpContratDuJour += gain;
-        return gain;
-    }
-
     /** @return vrai si le joueur vient de changer de rang */
     public static boolean gagner(Settings s, PlayerData d, int xp) {
         int avant = s.rangPour(d.xp);
@@ -192,37 +184,6 @@ public final class Rules {
         int rang = c.reglages.rangPour(d.xp);
         List<Recipe> l = c.recettes().stream().filter(r -> !d.connait(r) && r.rang <= rang + 1).toList();
         return l.isEmpty() ? null : l.get(rng.nextInt(l.size()));
-    }
-
-    // ---------------------------------------------------------------- pièces
-
-    /**
-     * Quelles pièces retirer pour payer un montant.
-     * @param valeurs valeur de chaque pièce, décroissante
-     * @return pièces à retirer, avec en dernière case la monnaie à rendre ; null si le joueur n'a pas assez
-     */
-    public static long[] payer(int[] valeurs, long[] possede, long montant) {
-        long total = 0;
-        for (int i = 0; i < valeurs.length; i++) total += possede[i] * valeurs[i];
-        if (montant < 0 || total < montant) return null;
-        long[] out = new long[valeurs.length + 1];
-        long reste = montant;
-        for (int i = valeurs.length - 1; i >= 0 && reste > 0; i--) {
-            long n = Math.min(possede[i], (reste + valeurs[i] - 1) / valeurs[i]);
-            out[i] = n;
-            reste -= n * valeurs[i];
-        }
-        out[valeurs.length] = -reste;
-        return out;
-    }
-
-    public static long[] monnaie(int[] valeurs, long montant) {
-        long[] out = new long[valeurs.length];
-        for (int i = 0; i < valeurs.length; i++) {
-            out[i] = montant / valeurs[i];
-            montant %= valeurs[i];
-        }
-        return out;
     }
 
     public static boolean suffisant(Map<String, Integer> besoin, Map<String, Integer> possede) {

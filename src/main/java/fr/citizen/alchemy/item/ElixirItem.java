@@ -1,6 +1,6 @@
 package fr.citizen.alchemy.item;
 
-import fr.citizen.alchemy.core.Contracts.Fiole;
+import fr.citizen.alchemy.core.Fiole;
 import fr.citizen.alchemy.core.Quality;
 import fr.citizen.alchemy.core.Recipe;
 import fr.citizen.alchemy.core.Rules;

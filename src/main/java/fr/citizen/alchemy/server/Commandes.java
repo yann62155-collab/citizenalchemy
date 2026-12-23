@@ -6,9 +6,8 @@ import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.mojang.brigadier.suggestion.SuggestionProvider;
-import fr.citizen.alchemy.api.Ecus;
 import fr.citizen.alchemy.core.Catalog;
-import fr.citizen.alchemy.core.Contracts;
+import fr.citizen.alchemy.core.Fiole;
 import fr.citizen.alchemy.core.PlayerData;
 import fr.citizen.alchemy.core.Quality;
 import fr.citizen.alchemy.core.Recipe;
@@ -36,8 +35,6 @@ public final class Commandes {
             SharedSuggestionProvider.suggest(Config.catalogue().recettes().stream().map(r -> r.id), b);
     private static final SuggestionProvider<CommandSourceStack> RECETTES_OU_TOUT = (c, b) ->
             SharedSuggestionProvider.suggest(Stream.concat(Stream.of("tout"), Config.catalogue().recettes().stream().map(r -> r.id)), b);
-    private static final SuggestionProvider<CommandSourceStack> POTIONS = (c, b) ->
-            SharedSuggestionProvider.suggest(Config.catalogue().recettes().stream().filter(Recipe::potion).map(r -> r.id), b);
     private static final SuggestionProvider<CommandSourceStack> QUALITES = (c, b) ->
             SharedSuggestionProvider.suggest(Stream.of(Quality.values()).map(q -> Texte.simple(q.nom)), b);
 
@@ -51,18 +48,12 @@ public final class Commandes {
     private static LiteralArgumentBuilder<CommandSourceStack> arbre(String nom) {
         return literal(nom)
                 .executes(c -> ouvrir(c, "grimoire"))
-                .then(literal("contrats").executes(c -> ouvrir(c, "contrats")))
                 .then(literal("enseigner").then(argument("joueur", EntityArgument.player())
                         .then(argument("recette", StringArgumentType.word()).suggests(RECETTES).executes(Commandes::enseigner))))
                 .then(admin("admin").executes(Commandes::etat)
                         .then(literal("joueur").then(argument("joueur", EntityArgument.player()).executes(Commandes::fiche)))
                         .then(literal("evenement").then(argument("minutes", IntegerArgumentType.integer(0, 1440)).executes(Commandes::evenement)))
-                        .then(literal("semer").then(argument("rayon", IntegerArgumentType.integer(8, 128)).executes(Commandes::semer)))
-                        .then(literal("annuler").then(argument("contrat", IntegerArgumentType.integer(1)).executes(Commandes::annuler)))
-                        .then(literal("contrat").then(argument("recette", StringArgumentType.word()).suggests(POTIONS)
-                                .then(argument("quantite", IntegerArgumentType.integer(1))
-                                        .then(argument("recompense", IntegerArgumentType.integer(1))
-                                                .then(argument("jours", IntegerArgumentType.integer(1)).executes(Commandes::contrat)))))))
+                        .then(literal("semer").then(argument("rayon", IntegerArgumentType.integer(8, 128)).executes(Commandes::semer))))
                 .then(admin("reload").executes(Commandes::reload))
                 .then(admin("give").then(argument("joueur", EntityArgument.player())
                         .then(argument("recette", StringArgumentType.word()).suggests(RECETTES).executes(c -> give(c, "normale", 1))
@@ -98,7 +89,7 @@ public final class Commandes {
 
     private static int ouvrir(CommandContext<CommandSourceStack> c, String onglet) throws CommandSyntaxException {
         ServerPlayer p = c.getSource().getPlayerOrException();
-        Service.ouvrir(p, JobCheck.potionniste(p) ? onglet : "contrats");
+        Service.ouvrir(p, onglet);
         return 1;
     }
 
@@ -113,11 +104,8 @@ public final class Commandes {
 
     private static int etat(CommandContext<CommandSourceStack> c) {
         Catalog k = Config.catalogue();
-        Contracts t = Store.de(c.getSource().getServer()).contrats();
         String fonctions = k.reglages.fonctions.entrySet().stream().map(e -> e.getKey() + (e.getValue() ? " oui" : " non")).collect(Collectors.joining(", "));
         String texte = "CitizenAlchemy\nRecettes : " + k.recettes().size() + ", ingrédients : " + k.ingredients().size()
-                + "\nCommandes en cours : " + t.liste.stream().filter(x -> !x.statut.finie()).count()
-                + "\nÉcus : " + (Ecus.actuel() == null ? "AUCUNE MONNAIE RELIÉE (" + k.reglages.fournisseurEcus + ")" : "reliés (" + k.reglages.fournisseurEcus + ")")
                 + "\nNuit alchimique : " + (Store.de(c.getSource().getServer()).evenement() ? "en cours" : "non")
                 + "\nFonctions : " + fonctions + "\nFichiers : config/citizenalchemy, puis /alchemy reload";
         c.getSource().sendSuccess(() -> Component.literal(texte).withStyle(ChatFormatting.GOLD), false);
@@ -150,19 +138,6 @@ public final class Commandes {
         return n > 0 ? ok(c, n + " plantes semées.") : non(c, "Aucune plante de ce biome n'a trouvé sa place ici.");
     }
 
-    private static int annuler(CommandContext<CommandSourceStack> c) {
-        String e = Store.de(c.getSource().getServer()).contrats().annuler(IntegerArgumentType.getInteger(c, "contrat"), "", true);
-        return e == null ? ok(c, "Commande annulée, chacun récupère son dû.") : non(c, e);
-    }
-
-    private static int contrat(CommandContext<CommandSourceStack> c) {
-        Recipe r = recette(c);
-        int q = IntegerArgumentType.getInteger(c, "quantite"), prix = IntegerArgumentType.getInteger(c, "recompense"), j = IntegerArgumentType.getInteger(c, "jours");
-        String e = Store.de(c.getSource().getServer()).contrats().verifier(Config.reglages(), "", r, q, 1, prix, j);
-        if (e != null) return non(c, e);
-        return ok(c, "Commande royale n° " + WorldEvents.royal(c.getSource().getServer(), r, q, prix, j).id + " affichée.");
-    }
-
     private static int reload(CommandContext<CommandSourceStack> c) {
         String e = Config.recharger();
         return e == null ? ok(c, "Alchimie rechargée : " + Config.catalogue().recettes().size() + " recettes. Pour les coffres de donjon, fais aussi /reload.")
@@ -175,7 +150,7 @@ public final class Commandes {
         Quality q = Quality.parse(qualite);
         if (r == null) return non(c, "Recette inconnue. Liste : /alchemy recipe list");
         if (q == null) return non(c, "Qualité inconnue : mediocre, normale, superieure ou legendaire.");
-        Service.donner(p, r.potion() ? Donnees.creer(Config.catalogue(), new Contracts.Fiole(r.id, q.ordinal(), "", "", 1), 1)
+        Service.donner(p, r.potion() ? Donnees.creer(Config.catalogue(), new Fiole(r.id, q.ordinal(), "", ""), 1)
                 : Donnees.ingredient(r.resultat, 1, Math.max(0, q.ordinal() - 1)), nombre);
         return ok(c, nombre + " x " + r.nom + " (" + q.nom + ") pour " + Service.nom(p) + ".");
     }

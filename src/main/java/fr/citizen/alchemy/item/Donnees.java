@@ -2,7 +2,7 @@ package fr.citizen.alchemy.item;
 
 import fr.citizen.alchemy.Registre;
 import fr.citizen.alchemy.core.Catalog;
-import fr.citizen.alchemy.core.Contracts.Fiole;
+import fr.citizen.alchemy.core.Fiole;
 import fr.citizen.alchemy.core.Quality;
 import fr.citizen.alchemy.core.Recipe;
 import fr.citizen.alchemy.core.Rules;
@@ -67,7 +67,7 @@ public final class Donnees {
         if (!stack.is(Registre.ELIXIR.get())) return null;
         CompoundTag t = lire(stack);
         String recette = t.getString("recette");
-        return recette.isEmpty() ? null : new Fiole(recette, Quality.of(t.getInt("qualite")).ordinal(), t.getString("variante"), t.getString("auteur"), stack.getCount());
+        return recette.isEmpty() ? null : new Fiole(recette, Quality.of(t.getInt("qualite")).ordinal(), t.getString("variante"), t.getString("auteur"));
     }
 
     public static Component nomEffet(Recipe.Effet e) {

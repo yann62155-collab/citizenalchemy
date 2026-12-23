@@ -6,12 +6,8 @@ import fr.citizen.alchemy.block.PlantBlock;
 import fr.citizen.alchemy.block.ShelfBlock;
 import fr.citizen.alchemy.block.StationBlock;
 import fr.citizen.alchemy.block.StationBlockEntity;
-import fr.citizen.alchemy.core.Contracts;
 import fr.citizen.alchemy.core.Ingredient;
-import fr.citizen.alchemy.core.Recipe;
-import fr.citizen.alchemy.core.Rules;
 import fr.citizen.alchemy.core.Plantes;
-import fr.citizen.alchemy.core.Quality;
 import fr.citizen.alchemy.core.Settings;
 import fr.citizen.alchemy.core.Texte;
 import fr.citizen.alchemy.item.Donnees;
@@ -41,9 +37,8 @@ import net.neoforged.neoforge.event.level.BlockEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
 import net.neoforged.neoforge.event.village.WandererTradesEvent;
 
-import java.util.List;
 
-/** Le métier dans le monde : pose et casse, butin, marchands, commandes expirées, plantes sauvages. */
+/** Le métier dans le monde : pose et casse, butin, marchands, plantes sauvages. */
 public final class WorldEvents {
     private WorldEvents() {}
 
@@ -127,13 +122,6 @@ public final class WorldEvents {
     }
 
     @SubscribeEvent
-    public static void connexion(PlayerEvent.PlayerLoggedInEvent e) {
-        if (!(e.getEntity() instanceof ServerPlayer p)) return;
-        Contracts.Boite b = Service.contrats(p).boites.get(p.getStringUUID());
-        if (b != null && !b.vide()) Service.dire(p, "Des écus ou des fioles t'attendent : /alchemy contrats puis « Retirer ».");
-    }
-
-    @SubscribeEvent
     public static void deconnexion(PlayerEvent.PlayerLoggedOutEvent e) { Service.oublier(e.getEntity().getUUID()); }
 
     @SubscribeEvent
@@ -142,7 +130,6 @@ public final class WorldEvents {
         int t = serveur.getTickCount();
         Settings s = Config.reglages();
         if (t % 20 == 0) Store.de(serveur).rappels(serveur);
-        if (t % 600 == 300) commandes(serveur, s);
         if (t % (s.semisSecondes * 20) == 0 && s.actif("semisNaturel")) {
             for (ServerPlayer p : serveur.getPlayerList().getPlayers()) {
                 if (p.level().dimension() != Level.OVERWORLD || !JobCheck.potionniste(p)) continue;
@@ -151,28 +138,5 @@ public final class WorldEvents {
                 Recolte.semer(level, p.blockPosition(), 16, 64, 6, false);
             }
         }
-    }
-
-    private static void commandes(MinecraftServer serveur, Settings s) {
-        Contracts k = Store.de(serveur).contrats();
-        long now = System.currentTimeMillis();
-        for (Contracts.Contrat c : k.expirer(s, now)) {
-            Service.prevenir(serveur, c.client, "Ta commande n° " + c.id + " a expiré : tes écus sont à retirer.");
-            Service.prevenir(serveur, c.potionniste, "La commande n° " + c.id + " a expiré : tes fioles sont à retirer.");
-        }
-        if (s.contratRoyalHeures <= 0 || !s.actif("contrats") || now - k.dernierRoyal < s.contratRoyalHeures * 3_600_000L) return;
-        List<Recipe> l = Config.catalogue().recettes().stream().filter(r -> r.potion() && !r.secrete).toList();
-        if (l.isEmpty()) return;
-        Recipe r = l.get(serveur.overworld().getRandom().nextInt(l.size()));
-        int n = 4 + serveur.overworld().getRandom().nextInt(9);
-        royal(serveur, r, n, Math.max(1, Math.round(n * Rules.valeur(s, r, Quality.NORMALE) * s.contratRoyalMultiplicateur)), 3);
-    }
-
-    static Contracts.Contrat royal(MinecraftServer serveur, Recipe r, int quantite, long recompense, int jours) {
-        Contracts k = Store.de(serveur).contrats();
-        k.dernierRoyal = System.currentTimeMillis();
-        Contracts.Contrat c = k.creer("", "Le Royaume", r, quantite, 1, recompense, jours, System.currentTimeMillis());
-        Service.annoncer(serveur, "Commande du Royaume : " + quantite + " x " + r.nom + " pour " + recompense + " écus.");
-        return c;
     }
 }

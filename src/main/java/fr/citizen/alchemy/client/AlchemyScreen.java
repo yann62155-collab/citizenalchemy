@@ -46,8 +46,7 @@ public class AlchemyScreen extends Screen {
     private static final String[][] ONGLETS = {
             {"fabrication", "Fabrication", "citizenalchemy:chaudron_alchimique"}, {"grimoire", "Grimoire", "citizenalchemy:grimoire"},
             {"ingredients", "Ingrédients", "citizenalchemy:herbe_medicinale"}, {"recherche", "Recherche", "citizenalchemy:notes_de_recherche"},
-            {"progression", "Progression", "citizenalchemy:essence_lunaire"}, {"laboratoire", "Laboratoire", "citizenalchemy:distillateur"},
-            {"contrats", "Commandes", "citizenalchemy:parchemin_recette"}};
+            {"progression", "Progression", "citizenalchemy:essence_lunaire"}, {"laboratoire", "Laboratoire", "citizenalchemy:distillateur"}};
 
     private record Zone(int x, int y, int w, int h, Runnable action) {
         boolean dans(double mx, double my) { return mx >= x && mx < x + w && my >= y && my < y + h; }
@@ -64,11 +63,9 @@ public class AlchemyScreen extends Screen {
     private int categorie = -1;
     private int rarete = -1;
     private final Set<String> melange = new LinkedHashSet<>();
-    private boolean nouvelle;
-    private int qualiteVoulue = 1;
 
-    private EditBox recherche, quantite, recompense, jours;
-    private final String[] saisie = {"", "5", "100", "3"};
+    private EditBox recherche;
+    private String saisie = "";
     private final List<Zone> zones = new ArrayList<>();
     private List<Component> bulle;
     private ItemStack bulleObjet = ItemStack.EMPTY;
@@ -97,7 +94,6 @@ public class AlchemyScreen extends Screen {
         recu = System.currentTimeMillis();
         if (v.has("message")) message = recu;
         if (v.has("ouvrir")) aller(v.get("ouvrir").getAsString());
-        if (!bool(v, "potionniste")) onglet = "contrats";
         lot = Math.max(1, Math.min(lot, entier(v, "lotMax")));
         Set<String> dispo = new LinkedHashSet<>();
         if (v.has("recherche")) for (JsonElement e : v.getAsJsonObject("recherche").getAsJsonArray("disponibles")) dispo.add(e.getAsString());
@@ -110,7 +106,6 @@ public class AlchemyScreen extends Screen {
             choix = "";
             variante = "";
             defileListe = 0;
-            nouvelle = false;
         }
         onglet = o;
         defileDetail = 0;
@@ -130,32 +125,21 @@ public class AlchemyScreen extends Screen {
         cw = w - 105;
         ch = h - 44;
         listeW = cw * 44 / 100;
-        recherche = champ(cx + 5, cy + 5, listeW - 10, 0, 40, "Rechercher...");
-        int dx = cx + listeW + 8 + 70;
-        quantite = champ(dx, cy + 34, Math.min(40, cx + cw - 7 - dx), 1, 3, "");
-        recompense = champ(dx, cy + 66, Math.min(60, cx + cw - 7 - dx), 2, 7, "");
-        jours = champ(dx, cy + 82, Math.min(40, cx + cw - 7 - dx), 3, 2, "");
-        champs();
-    }
-
-    private EditBox champ(int x, int y, int largeur, int i, int max, String aide) {
-        EditBox b = new EditBox(font, x, y, largeur, 13, Component.literal(aide));
-        b.setMaxLength(max);
-        if (!aide.isEmpty()) b.setHint(Component.literal(aide));
-        else b.setFilter(s -> s.matches("[0-9]*"));
-        b.setValue(saisie[i]);
-        b.setResponder(s -> {
-            saisie[i] = s;
-            if (i == 0) defileListe = 0;
+        recherche = new EditBox(font, cx + 5, cy + 5, listeW - 10, 13, Component.literal("Rechercher"));
+        recherche.setMaxLength(40);
+        recherche.setHint(Component.literal("Rechercher..."));
+        recherche.setValue(saisie);
+        recherche.setResponder(s -> {
+            saisie = s;
+            defileListe = 0;
         });
-        addRenderableWidget(b);
-        return b;
+        addRenderableWidget(recherche);
+        champs();
     }
 
     private void champs() {
         if (recherche == null) return;
-        recherche.visible = onglet.equals("fabrication") || onglet.equals("grimoire") || onglet.equals("ingredients") || onglet.equals("contrats") && nouvelle;
-        quantite.visible = recompense.visible = jours.visible = onglet.equals("contrats") && nouvelle && !choix.isEmpty();
+        recherche.visible = onglet.equals("fabrication") || onglet.equals("grimoire") || onglet.equals("ingredients");
     }
 
     @Override
@@ -229,8 +213,7 @@ public class AlchemyScreen extends Screen {
             case "ingredients" -> ingredients(g);
             case "recherche" -> recherche(g);
             case "progression" -> progression(g);
-            case "laboratoire" -> laboratoire(g);
-            default -> contrats(g);
+            default -> laboratoire(g);
         }
         pied(g);
         if (bulle != null) g.renderComponentTooltip(font, bulle, mx, my);
@@ -241,16 +224,13 @@ public class AlchemyScreen extends Screen {
 
     private void entete(GuiGraphics g) {
         g.drawString(font, titre("Grimoire d'alchimie"), x0 + 12, y0 + 8, OR_CLAIR, true);
-        if (!bool(vue, "potionniste")) return;
         String r = texte(vue, "rangNom") + "  " + entier(vue, "xp") + " xp";
         g.drawString(font, r, x0 + w - 14 - font.width(r), y0 + 10, OR, true);
     }
 
     private void onglets(GuiGraphics g) {
-        boolean pot = bool(vue, "potionniste");
         int y = cy;
         for (String[] o : ONGLETS) {
-            if (!pot && !o[0].equals("contrats")) continue;
             boolean actif = o[0].equals(onglet), dessus = sur(x0 + 7, y, 87, 22);
             g.fill(x0 + 7, y, x0 + 94, y + 22, actif ? 0xFF4A2F18 : dessus ? 0xE0382312 : 0xC0201209);
             cadre(g, x0 + 7, y, 87, 22, actif ? OR : OR_SOMBRE);
@@ -393,7 +373,7 @@ public class AlchemyScreen extends Screen {
         int fw = (listeW - 12) / 2;
         filtre(g, categorie < 0 ? "Catégories" : cats.get(categorie), cx + 5, cy + 21, fw, () -> { categorie = categorie + 1 >= cats.size() ? -1 : categorie + 1; defileListe = 0; });
         filtre(g, rarete < 0 ? "Raretés" : Catalog.RARETES.get(rarete), cx + 7 + fw, cy + 21, fw, () -> { rarete = rarete >= 4 ? -1 : rarete + 1; defileListe = 0; });
-        String q = Texte.simple(saisie[0]);
+        String q = Texte.simple(saisie);
         List<JsonObject> l = new ArrayList<>();
         for (JsonObject r : objets(liste(vue, "recettes"))) {
             if (!grimoire && !bool(r, "connue")) continue;
@@ -531,7 +511,7 @@ public class AlchemyScreen extends Screen {
     // ---------------------------------------------------------------- ingrédients
 
     private void ingredients(GuiGraphics g) {
-        String q = Texte.simple(saisie[0]);
+        String q = Texte.simple(saisie);
         List<JsonObject> l = objets(liste(vue, "ingredients"));
         l.removeIf(i -> !Texte.simple(texte(i, "nom")).contains(q));
         liste(g, l, "item", cy + 22, 19, (i, x, y, largeur, c) -> {
@@ -724,105 +704,6 @@ public class AlchemyScreen extends Screen {
         g.disableScissor();
         glissiere(g, cx + cw - 4, haut, bas, defileDetail, maxDetail);
     }
-
-    // ---------------------------------------------------------------- commandes
-
-    private void contrats(GuiGraphics g) {
-        if (nouvelle) {
-            commander(g);
-            return;
-        }
-        JsonObject b = vue.has("boite") ? vue.getAsJsonObject("boite") : new JsonObject();
-        long ecus = b.has("ecus") ? b.get("ecus").getAsLong() : 0;
-        int fioles = entier(b, "fioles"), bas = cy + ch;
-        boolean aRetirer = ecus > 0 || fioles > 0;
-        bouton(g, "Passer commande", cx + 5, cy + 5, listeW - 10, bool(vue, "contrats"), cy, bas, () -> {
-            nouvelle = true;
-            choix = "";
-            defileListe = 0;
-            champs();
-        });
-        List<JsonObject> l = objets(liste(vue, "commandes"));
-        if (l.isEmpty()) paragraphe(g, "Aucune commande pour l'instant.", cx + 7, cy + 28, listeW - 12, ENCRE_PALE);
-        liste(g, l, "id", cy + 24, 24, (c, x, y, largeur, ch) -> {
-            g.renderItem(fiole(entier(c, "icone")), x + 1, y + 3);
-            g.drawString(font, coupe(entier(c, "quantite") + " x " + texte(c, "potion"), largeur - 24), x + 20, y + 3, bool(c, "royal") ? ROUGE : ENCRE, false);
-            g.drawString(font, coupe(texte(c, "recompense") + " écus, " + texte(c, "statut").toLowerCase(), largeur - 24), x + 20, y + 13, ENCRE_PALE, false);
-        });
-        int x = cx + listeW + 7, y = cy + 7, largeur = cw - listeW - 14;
-        maxDetail = 0;
-        JsonObject c = choisi(l, "id");
-        if (c == null) {
-            y = paragraphe(g, bool(vue, "potionniste") ? "Choisis une commande pour l'accepter ou la livrer. Les écus du client sont déjà mis de côté."
-                    : "Commande tes potions ici : tes écus sont mis de côté et te sont rendus si personne ne livre à temps.", x, y + 3, largeur, ENCRE_PALE);
-        } else {
-            for (FormattedCharSequence s : font.split(titre(entier(c, "quantite") + " x " + texte(c, "potion")), largeur)) {
-                g.drawString(font, s, x, y, ENCRE, false);
-                y += 12;
-            }
-            y += 3;
-            y = ligne(g, "Client", texte(c, "de"), x, y, largeur);
-            y = ligne(g, "Qualité au moins", texte(c, "qualite"), x, y, largeur);
-            y = ligne(g, "Récompense", texte(c, "recompense") + " écus", x, y, largeur);
-            y = ligne(g, "Livrées", entier(c, "livre") + "/" + entier(c, "quantite"), x, y, largeur);
-            if (c.get("reste").getAsLong() > 0) y = ligne(g, "Temps restant", Texte.duree(c.get("reste").getAsLong()), x, y, largeur);
-            y = ligne(g, "Statut", texte(c, "statut"), x, y, largeur);
-            if (!texte(c, "par").isEmpty()) y = ligne(g, "Préparée par", texte(c, "par"), x, y, largeur);
-            y += 4;
-            JsonObject id = args("id", entier(c, "id"));
-            switch (texte(c, "action")) {
-                case "annuler" -> bouton(g, "Annuler ma commande", x, y, largeur, true, cy, bas, () -> envoyer("contrat_annuler", id));
-                case "accepter" -> bouton(g, "Accepter", x, y, largeur, true, cy, bas, () -> envoyer("contrat_accepter", id));
-                case "livrer" -> {
-                    bouton(g, "Livrer mes fioles", x, y, largeur, true, cy, bas, () -> envoyer("contrat_livrer", id));
-                    bouton(g, "Abandonner", x, y + 18, largeur, true, cy, bas, () -> envoyer("contrat_abandonner", id));
-                }
-                default -> { if (texte(c, "statut").equals("Ouverte")) paragraphe(g, "Tu ne connais pas encore cette recette.", x, y, largeur, ENCRE_PALE); }
-            }
-        }
-        String r = aRetirer ? "Retirer" + (ecus > 0 ? " " + ecus + " écus" : "") + (fioles > 0 ? (ecus > 0 ? "," : "") + " " + fioles + " fioles" : "") : "Rien à retirer";
-        bouton(g, r, x, bas - 20, largeur, aRetirer, cy, bas, () -> envoyer("boite", new JsonObject()));
-    }
-
-    private void commander(GuiGraphics g) {
-        String q = Texte.simple(saisie[0]);
-        List<JsonObject> l = objets(liste(vue, "recettes"));
-        l.removeIf(r -> !bool(r, "potion") || bool(r, "secrete") || !Texte.simple(texte(r, "nom")).contains(q));
-        liste(g, l, "id", cy + 22, 19, (r, x, y, largeur, c) -> {
-            g.renderItem(icone(r), x + 1, y + 1);
-            g.drawString(font, coupe(texte(r, "nom"), largeur - 24), x + 20, y + 5, ENCRE, false);
-        });
-        maxDetail = 0;
-        int x = cx + listeW + 8, largeur = cw - listeW - 15, bas = cy + ch;
-        JsonObject r = choisi(l, "id");
-        if (r == null) {
-            paragraphe(g, "Quelle potion veux-tu commander ?", x, cy + 10, largeur, ENCRE_PALE);
-        } else {
-            g.drawString(font, coupe(texte(r, "nom"), largeur), x, cy + 8, ENCRE, false);
-            long solde = vue.get("solde").getAsLong();
-            g.drawString(font, solde < 0 ? "Aucune monnaie reliée" : "Sur toi : " + solde + " écus", x, cy + 20, solde < 0 ? ROUGE : ENCRE_PALE, false);
-            g.drawString(font, "Quantité", x, cy + 37, ENCRE, false);
-            g.drawString(font, "Qualité min.", x, cy + 54, ENCRE, false);
-            bouton(g, Quality.of(qualiteVoulue).nom, x + 70, cy + 49, Math.max(20, largeur - 70), true, cy, bas, () -> qualiteVoulue = (qualiteVoulue + 1) % 4);
-            g.drawString(font, "Récompense", x, cy + 69, ENCRE, false);
-            g.drawString(font, "Jours", x, cy + 85, ENCRE, false);
-            paragraphe(g, "La récompense est prélevée maintenant, puis rendue si la commande n'est pas livrée à temps.", x, cy + 100, largeur, ENCRE_PALE);
-            boolean ok = solde >= 0 && nombre(1) > 0 && nombre(2) > 0 && nombre(3) > 0;
-            bouton(g, "Afficher la commande", x, bas - 38, largeur, ok, cy, bas, () -> {
-                envoyer("contrat_creer", args("recette", texte(r, "id"), "quantite", nombre(1), "qualite", qualiteVoulue, "recompense", nombre(2), "jours", nombre(3)));
-                nouvelle = false;
-                choix = "";
-                champs();
-            });
-        }
-        bouton(g, "Retour", x, bas - 20, largeur, true, cy, bas, () -> {
-            nouvelle = false;
-            choix = "";
-            champs();
-        });
-    }
-
-    private int nombre(int i) { return saisie[i].isEmpty() ? 0 : Integer.parseInt(saisie[i]); }
 
     // ---------------------------------------------------------------- souris
 

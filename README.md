@@ -4,18 +4,18 @@ Le métier de Potionniste pour le serveur Citizen. Minecraft 1.21.1, NeoForge 21
 
 ## Installation
 
-1. Placer `citizenalchemy-1.0.0.jar` dans `mods/` du serveur **et** de chaque joueur.
-2. Garder Citizen Economy et Citizen Métiers : ils disent qui est potionniste (entreprise à l'emblème `POT`) et fournissent les pièces d'écus.
+1. Placer `citizenalchemy-1.1.0.jar` dans `mods/` du serveur **et** de chaque joueur.
+2. Garder Citizen Economy et Citizen Métiers : ils disent qui est potionniste (entreprise à l'emblème `POT`).
 3. Démarrer. Les réglages apparaissent dans `config/citizenalchemy/`.
 
-Sans ces deux mods, le jeu démarre, mais seuls les admins peuvent pratiquer l'alchimie et les commandes payées sont refusées.
+Sans ces deux mods, le jeu démarre, mais seuls les admins peuvent pratiquer l'alchimie.
 
 ## Qui peut faire quoi
 
 | | Patron et employés `POT` | Autres joueurs |
 |---|---|---|
 | Cueillir, planter, fabriquer, infuser, rechercher, étagères, parchemins | oui | non |
-| Boire une potion, passer commande, ramasser le butin des créatures | oui | oui |
+| Boire une potion, ramasser le butin des créatures | oui | oui |
 
 Les admins passent, sauf en mode test de Citizen Métiers.
 
@@ -24,6 +24,8 @@ Les admins passent, sauf en mode test de Citizen Métiers.
 1. Établi alchimique à l'établi vanilla : 2 fioles vides, 1 éclat d'améthyste, 4 planches, 1 établi (`fiole améthyste fiole / planche établi planche / planche vide planche`).
 2. Grimoire : 1 livre, 1 fiole vide, 1 herbe médicinale.
 3. Tout le reste (séchoir, chaudron, distillateur, serpes, table de recherche...) se fabrique depuis l'établi alchimique.
+
+Les ventes entre joueurs passent par Citizen Economy.
 
 Une fabrication continue menu fermé, joueur éloigné ou déconnecté. Elle avance quand le serveur tourne et se récupère d'un clic droit sur l'appareil.
 
@@ -37,8 +39,7 @@ Une fabrication continue menu fermé, joueur éloigné ou déconnecté. Elle ava
 
 | Commande | Effet |
 |---|---|
-| `/alchemy` | Ouvre le grimoire (le tableau des commandes pour les autres métiers) |
-| `/alchemy contrats` | Tableau des commandes, retrait des écus et des fioles |
+| `/alchemy` | Ouvre le grimoire |
 | `/alchemy enseigner <joueur> <recette>` | Transmet une recette : rang 3, maîtrise 3, à moins de 6 blocs |
 
 Niveau OP 2 :
@@ -47,8 +48,6 @@ Niveau OP 2 :
 |---|---|
 | `/alchemy admin` | État du mod |
 | `/alchemy admin joueur <joueur>` | Fiche et statistiques |
-| `/alchemy admin contrat <recette> <quantité> <récompense> <jours>` | Commande du Royaume. La récompense est créée, pas prélevée. |
-| `/alchemy admin annuler <n°>` | Annule une commande, chacun récupère son dû |
 | `/alchemy admin evenement <minutes>` | Nuit alchimique : récoltes et butin doublés (0 pour arrêter) |
 | `/alchemy admin semer <rayon>` | Sème des plantes du biome autour de soi |
 | `/alchemy give <joueur> <recette> [qualité] [nombre]` | Donne une potion ou un objet |
@@ -63,7 +62,7 @@ Niveau OP 2 :
 
 - `recettes.json` : ajouter, modifier ou couper (`"active": false`) une recette, ses effets, sa durée, son rang.
 - `ingredients.json` : fiches du grimoire, butin par créature, chance dans les coffres. N'importe quel objet du jeu peut devenir un ingrédient.
-- `reglages.json` : rangs, qualité, expérience, repousse, biomes, contrats, pièces, fonctions à activer ou couper.
+- `reglages.json` : rangs, qualité, expérience, repousse, biomes, fonctions à activer ou couper.
 
 `icone` choisit la fiole affichée, de 1 à 43. `"tempsFixe": true` garde la même durée quel que soit le niveau de l'appareil.
 
@@ -78,17 +77,9 @@ Une zone de récolte, ou une ville où rien ne doit pousser (`interdite`) :
 
 Pour réserver aussi l'artisanat de l'établi et du grimoire, ajouter `citizenalchemy:*` aux objets de la règle « Potions et totems » de Citizen Métiers.
 
-## Relier un autre système d'argent
-
-Le mod ne crée aucune monnaie : il utilise les pièces listées dans `pieces`. Pour le relier à CitizenBilling ou à un autre mod, implémenter `fr.citizen.alchemy.api.FournisseurEcus`, l'enregistrer au démarrage puis mettre son nom dans `fournisseurEcus` :
-
-```java
-Ecus.enregistrer("citizenbilling", new MonFournisseur());
-```
-
 ## Sauvegardes
 
-Progression, statistiques (total et par mois) et commandes : `world/data/citizenalchemy.dat`. Fabrications en cours et étagères : dans leur bloc.
+Progression, statistiques (total et par mois) : `world/data/citizenalchemy.dat`. Fabrications en cours et étagères : dans leur bloc.
 
 ## Compiler et tester
 

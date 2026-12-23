@@ -3,7 +3,6 @@ package fr.citizen.alchemy.server;
 import fr.citizen.alchemy.CitizenAlchemy;
 import fr.citizen.alchemy.block.StationBlockEntity;
 import fr.citizen.alchemy.core.Catalog;
-import fr.citizen.alchemy.core.Contracts;
 import fr.citizen.alchemy.core.PlayerData;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
@@ -20,11 +19,10 @@ import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
-/** Sauvegarde dans le monde (data/citizenalchemy.dat), en même temps que lui : progression et commandes. */
+/** Sauvegarde dans le monde (data/citizenalchemy.dat), en même temps que lui : progression et rappels. */
 public final class Store extends SavedData {
     private static final class Contenu {
         Map<String, PlayerData> joueurs = new LinkedHashMap<>();
-        Contracts contrats = new Contracts();
         long evenementFin;
         List<Rappel> rappels = new ArrayList<>();
     }
@@ -52,11 +50,6 @@ public final class Store extends SavedData {
     public PlayerData joueur(String uuid) {
         setDirty();
         return c.joueurs.computeIfAbsent(uuid, k -> new PlayerData());
-    }
-
-    public Contracts contrats() {
-        setDirty();
-        return c.contrats;
     }
 
     void rappeler(String joueur, String nom, BlockPos pos, String dimension, long fin) {

@@ -2,16 +2,11 @@ package fr.citizen.alchemy.server;
 
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
-import fr.citizen.alchemy.api.Ecus;
-import fr.citizen.alchemy.api.FournisseurEcus;
 import fr.citizen.alchemy.block.StationBlockEntity;
 import fr.citizen.alchemy.core.Catalog;
-import fr.citizen.alchemy.core.Contracts;
-import fr.citizen.alchemy.core.Contracts.Contrat;
 import fr.citizen.alchemy.core.Ingredient;
 import fr.citizen.alchemy.core.Job;
 import fr.citizen.alchemy.core.PlayerData;
-import fr.citizen.alchemy.core.Quality;
 import fr.citizen.alchemy.core.Recipe;
 import fr.citizen.alchemy.core.Rules;
 import fr.citizen.alchemy.core.Settings;
@@ -43,7 +38,6 @@ final class Vues {
         v.addProperty("lotMax", s.rang(rang).lot);
         v.addProperty("xp", d.xp);
         v.addProperty("xpRang", s.rang(rang).xp);
-        v.addProperty("contrats", s.actif("contrats"));
 
         if (pot) {
             Map<String, Integer> inv = Service.inventaire(p);
@@ -73,22 +67,7 @@ final class Vues {
             re.add("disponibles", dispo);
             v.add("recherche", re);
             v.add("stats", stats(d, c, s));
-        } else {
-            JsonArray recettes = new JsonArray();
-            for (Recipe r : c.recettes()) if (r.potion() && !r.secrete) {
-                JsonObject o = new JsonObject();
-                o.addProperty("id", r.id);
-                o.addProperty("nom", r.nom);
-                o.addProperty("description", r.description);
-                o.addProperty("icone", r.icone);
-                o.addProperty("rarete", r.rarete);
-                o.addProperty("valeur", r.valeur);
-                o.addProperty("potion", true);
-                recettes.add(o);
-            }
-            v.add("recettes", recettes);
         }
-        contrats(v, p, c, d, pot);
         return Catalog.COMPACT.toJson(v);
     }
 
@@ -216,52 +195,11 @@ final class Vues {
         JsonObject o = new JsonObject();
         o.addProperty("Potions fabriquées", d.stat("potions"));
         o.addProperty("Potions légendaires", d.stat("legendaires"));
-        o.addProperty("Potions vendues", d.stat("vendues"));
-        o.addProperty("Commandes honorées", d.stat("contrats"));
         o.addProperty("Recettes découvertes", d.stat("decouvertes"));
         o.addProperty("Recettes maîtrisées", c.recettes().stream().filter(r -> r.potion() && Rules.maitrise(s, d.fabrications(r.id)) >= 5).count());
         o.addProperty("Expériences réussies", d.stat("experiences"));
         o.addProperty("Ingrédients récoltés", d.stat("recoltes"));
         o.addProperty("Temps en alchimie (min)", d.stat("temps_ms") / 60_000);
         return o;
-    }
-
-    private static void contrats(JsonObject v, ServerPlayer p, Catalog c, PlayerData d, boolean pot) {
-        String moi = p.getStringUUID();
-        Contracts k = Service.contrats(p);
-        JsonArray l = new JsonArray();
-        long now = System.currentTimeMillis();
-        for (int i = k.liste.size() - 1; i >= 0 && l.size() < 60; i--) {
-            Contrat x = k.liste.get(i);
-            boolean client = x.client.equals(moi), preparateur = x.potionniste.equals(moi);
-            if (!client && !preparateur && !(pot && x.statut == Contracts.Statut.OUVERTE)) continue;
-            Recipe r = c.recetteBrute(x.recette);
-            JsonObject o = new JsonObject();
-            o.addProperty("id", x.id);
-            o.addProperty("de", x.royal() ? "Le Royaume" : x.clientNom);
-            o.addProperty("royal", x.royal());
-            o.addProperty("potion", r == null ? x.recette : r.nom);
-            o.addProperty("icone", r == null ? 0 : r.icone);
-            o.addProperty("quantite", x.quantite);
-            o.addProperty("livre", x.statut == Contracts.Statut.LIVREE ? x.quantite : x.dejaLivre());
-            o.addProperty("qualite", Quality.of(x.qualiteMin).nom);
-            o.addProperty("recompense", x.recompense);
-            o.addProperty("reste", x.statut.finie() ? 0 : Math.max(0, (x.limite - now) / 1000));
-            o.addProperty("statut", x.statut.nom);
-            o.addProperty("par", x.potionnisteNom);
-            o.addProperty("action", x.statut == Contracts.Statut.OUVERTE ? client ? "annuler" : r != null && d.connait(r) ? "accepter" : ""
-                    : x.statut == Contracts.Statut.ACCEPTEE && preparateur ? "livrer" : "");
-            l.add(o);
-        }
-        v.add("commandes", l);
-        Contracts.Boite b = k.boites.get(moi);
-        JsonObject o = new JsonObject();
-        o.addProperty("ecus", b == null ? 0 : b.ecus);
-        o.addProperty("fioles", b == null ? 0 : b.fioles.stream().mapToInt(f -> f.nombre).sum());
-        v.add("boite", o);
-        FournisseurEcus f = Ecus.actuel();
-        v.addProperty("solde", f == null ? -1 : f.solde(p));
-        v.addProperty("joursMax", c.reglages.contratJoursMax);
-        v.addProperty("quantiteMax", c.reglages.contratQuantiteMax);
     }
 }

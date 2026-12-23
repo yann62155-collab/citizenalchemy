@@ -30,7 +30,7 @@ neoForge {
             server()
             programArgument '--nogui'
         }
-        // Tests automatiques en jeu (fabrication, métier, sauvegarde, commandes, effets) : gradle runGameTestServer
+        // Tests automatiques en jeu (fabrication, métier, sauvegarde, effets) : gradle runGameTestServer
         gameTestServer {
             type = "gameTestServer"
             systemProperty 'neoforge.enabledGameTestNamespaces', mod_id

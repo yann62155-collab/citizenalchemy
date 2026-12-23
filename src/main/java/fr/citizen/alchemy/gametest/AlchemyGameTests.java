@@ -4,13 +4,11 @@ import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import fr.citizen.alchemy.CitizenAlchemy;
 import fr.citizen.alchemy.Registre;
-import fr.citizen.alchemy.api.Ecus;
-import fr.citizen.alchemy.api.FournisseurEcus;
 import fr.citizen.alchemy.block.PlantBlock;
 import fr.citizen.alchemy.block.ShelfBlockEntity;
 import fr.citizen.alchemy.block.StationBlock;
 import fr.citizen.alchemy.block.StationBlockEntity;
-import fr.citizen.alchemy.core.Contracts;
+import fr.citizen.alchemy.core.Fiole;
 import fr.citizen.alchemy.core.Ingredient;
 import fr.citizen.alchemy.core.PlayerData;
 import fr.citizen.alchemy.core.Plantes;
@@ -39,8 +37,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
-import java.util.HashMap;
-import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
@@ -50,25 +46,10 @@ import java.util.concurrent.ConcurrentHashMap;
 @PrefixGameTestTemplate(false)
 public final class AlchemyGameTests {
     private static final Set<UUID> POTIONNISTES = ConcurrentHashMap.newKeySet();
-    private static final Map<UUID, Long> BOURSES = new HashMap<>();
     private static final BlockPos ICI = new BlockPos(1, 1, 1);
 
     static {
         JobCheck.pourTests = POTIONNISTES::contains;
-        // tient le rôle des pièces de Citizen Economy, absentes de l'environnement de test
-        Ecus.enregistrer("pieces", new FournisseurEcus() {
-            @Override public boolean disponible() { return true; }
-            @Override public long solde(ServerPlayer j) { return BOURSES.getOrDefault(j.getUUID(), 0L); }
-            @Override public boolean retirer(ServerPlayer j, long m, String motif) {
-                if (m < 0 || solde(j) < m) return false;
-                BOURSES.merge(j.getUUID(), -m, Long::sum);
-                return true;
-            }
-            @Override public boolean donner(ServerPlayer j, long m, String motif) {
-                BOURSES.merge(j.getUUID(), m, Long::sum);
-                return true;
-            }
-        });
     }
 
     private AlchemyGameTests() {}
@@ -226,7 +207,7 @@ public final class AlchemyGameTests {
         h.succeed();
     }
 
-    /** Progression et commandes relues à l'identique après un redémarrage. */
+    /** Progression relue à l'identique après un redémarrage. */
     @GameTest(template = "empty")
     public static void progressionSauvegardee(GameTestHelper h) {
         ServerPlayer p = joueur(h, true);
@@ -238,32 +219,6 @@ public final class AlchemyGameTests {
         Store apres = Store.relire(avant.save(new CompoundTag(), h.getLevel().registryAccess()), h.getLevel().registryAccess());
         PlayerData e = apres.joueur(p.getStringUUID());
         h.assertTrue(e.xp == 1234 && e.savoirs.get("elixir_force").connue && e.fabrications("elixir_force") == 7, "Progression perdue");
-        h.succeed();
-    }
-
-    @GameTest(template = "empty")
-    public static void commandePayeeUneSeuleFois(GameTestHelper h) {
-        ServerPlayer client = joueur(h, false);
-        BOURSES.put(client.getUUID(), 500L);
-        h.assertFalse(Service.creerContrat(client, "antidote", 3, 1, 600, 1).ok(), "Pas assez d'écus");
-        h.assertTrue(BOURSES.get(client.getUUID()) == 500, "Un refus ne prélève rien");
-        h.assertTrue(Service.creerContrat(client, "antidote", 3, 1, 200, 1).ok(), "Commande");
-        h.assertTrue(BOURSES.get(client.getUUID()) == 300, "Récompense mise de côté");
-        Contracts k = Store.de(h.getLevel().getServer()).contrats();
-        Contracts.Contrat c = k.liste.get(k.liste.size() - 1);
-
-        // le joueur fictif joue aussi le potionniste : la commande est rattachée à un autre client
-        c.client = UUID.randomUUID().toString();
-        POTIONNISTES.add(client.getUUID());
-        h.assertTrue(k.accepter(Config.reglages(), c.id, client.getStringUUID(), "Test") == null, "Acceptation");
-        Service.donner(client, Donnees.creer(Config.catalogue(), new Contracts.Fiole("antidote", 0, "", "", 1), 1), 5);
-        h.assertFalse(Service.livrer(client, c.id).ok(), "Qualité trop basse refusée");
-        Service.donner(client, Donnees.creer(Config.catalogue(), new Contracts.Fiole("antidote", 2, "", "", 1), 1), 5);
-        h.assertTrue(Service.livrer(client, c.id).ok(), "Livraison");
-        h.assertTrue(BOURSES.get(client.getUUID()) == 500, "Payé une fois");
-        h.assertTrue(compte(client, Registre.ELIXIR.get()) == 7, "Seules 3 fioles partent");
-        h.assertFalse(Service.livrer(client, c.id).ok(), "Pas de seconde livraison");
-        h.assertTrue(k.boite(c.client).fioles.stream().mapToInt(f -> f.nombre).sum() == 3, "Le client reçoit 3 fioles");
         h.succeed();
     }
 
@@ -291,7 +246,7 @@ public final class AlchemyGameTests {
     }
 
     private static void boire(GameTestHelper h, ServerPlayer p, String recette, Quality q) {
-        ItemStack s = Donnees.creer(Config.catalogue(), new Contracts.Fiole(recette, q.ordinal(), "", "", 1), 1);
+        ItemStack s = Donnees.creer(Config.catalogue(), new Fiole(recette, q.ordinal(), "", ""), 1);
         h.assertTrue(!s.isEmpty(), recette + " introuvable");
         s.getItem().finishUsingItem(s, h.getLevel(), p);
     }

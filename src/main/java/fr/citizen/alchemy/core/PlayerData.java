@@ -27,7 +27,6 @@ public final class PlayerData {
     public long jour;
     public Map<String, Integer> craftsDuJour = new LinkedHashMap<>();
     public int xpFabricationDuJour;
-    public int xpContratDuJour;
 
     public Savoir savoir(String recette) { return savoirs.computeIfAbsent(recette, k -> new Savoir()); }
 
@@ -56,6 +55,5 @@ public final class PlayerData {
         jour = j;
         craftsDuJour.clear();
         xpFabricationDuJour = 0;
-        xpContratDuJour = 0;
     }
 }

@@ -6,14 +6,10 @@ import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import fr.citizen.alchemy.CitizenAlchemy;
 import fr.citizen.alchemy.Registre;
-import fr.citizen.alchemy.api.Ecus;
-import fr.citizen.alchemy.api.FournisseurEcus;
 import fr.citizen.alchemy.block.StationBlock;
 import fr.citizen.alchemy.block.StationBlockEntity;
 import fr.citizen.alchemy.core.Catalog;
-import fr.citizen.alchemy.core.Contracts;
-import fr.citizen.alchemy.core.Contracts.Contrat;
-import fr.citizen.alchemy.core.Contracts.Fiole;
+import fr.citizen.alchemy.core.Fiole;
 import fr.citizen.alchemy.core.Job;
 import fr.citizen.alchemy.core.PlayerData;
 import fr.citizen.alchemy.core.Quality;
@@ -27,7 +23,6 @@ import fr.citizen.alchemy.net.Net;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
-import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
@@ -110,53 +105,18 @@ public final class Service {
     }
 
     public static void ouvrir(ServerPlayer joueur, String onglet) {
-        boolean pot = JobCheck.potionniste(joueur);
-        if (!pot && !onglet.equals("contrats")) {
-            JobCheck.exiger(joueur);
-            return;
-        }
-        Net.envoyer(joueur, Vues.construire(joueur, null, onglet));
+        if (JobCheck.exiger(joueur)) Net.envoyer(joueur, Vues.construire(joueur, null, onglet));
     }
 
     public static Reponse executer(ServerPlayer joueur, String action, JsonObject a) {
-        // accessibles à tous : commander et récupérer son dû
-        switch (action) {
-            case "voir" -> {
-                presence(joueur);
-                return null;
-            }
-            case "contrat_creer" -> {
-                return creerContrat(joueur, a.get("recette").getAsString(), a.get("quantite").getAsInt(), a.get("qualite").getAsInt(),
-                        a.get("recompense").getAsLong(), a.get("jours").getAsInt());
-            }
-            case "contrat_annuler" -> {
-                String e = contrats(joueur).annuler(a.get("id").getAsInt(), joueur.getStringUUID(), false);
-                return e != null ? Reponse.non(e) : Reponse.oui("Commande annulée. Tes écus t'attendent dans « À retirer ».");
-            }
-            case "boite" -> { return viderBoite(joueur); }
-            default -> { }
-        }
         if (!JobCheck.exiger(joueur)) return Reponse.non("Réservé aux entreprises de potionniste.");
         presence(joueur);
         return switch (action) {
+            case "voir" -> null;
             case "fabriquer" -> fabriquer(joueur, a.get("id").getAsString(), a.get("variante").getAsString(), a.get("lot").getAsInt(), a.get("meilleurs").getAsBoolean());
             case "recuperer" -> recuperer(joueur, new BlockPos(a.get("x").getAsInt(), a.get("y").getAsInt(), a.get("z").getAsInt()));
             case "experimenter" -> experimenter(joueur, liste(a.getAsJsonArray("items")));
             case "etudier" -> etudier(joueur, a.get("id").getAsString(), a.get("variante").getAsString());
-            case "contrat_accepter" -> {
-                Contrat c = contrats(joueur).trouver(a.get("id").getAsInt());
-                Reponse off = contratsFermes();
-                if (off != null) yield off;
-                if (c != null && !connait(joueur, c.recette)) yield Reponse.non("Tu ne connais pas encore cette recette.");
-                String e = contrats(joueur).accepter(Config.reglages(), a.get("id").getAsInt(), joueur.getStringUUID(), nom(joueur));
-                if (e == null && c != null) prevenir(joueur.server, c.client, nom(joueur) + " prépare ta commande n° " + c.id + ".");
-                yield e != null ? Reponse.non(e) : Reponse.oui("Commande acceptée. Livre-la avant la date limite.");
-            }
-            case "contrat_livrer" -> livrer(joueur, a.get("id").getAsInt());
-            case "contrat_abandonner" -> {
-                String e = contrats(joueur).abandonner(a.get("id").getAsInt(), joueur.getStringUUID());
-                yield e != null ? Reponse.non(e) : Reponse.oui("Commande remise au tableau. Tes fioles t'attendent dans « À retirer ».");
-            }
             default -> Reponse.non("Action inconnue.");
         };
     }
@@ -168,24 +128,12 @@ public final class Service {
     }
 
     static String nom(ServerPlayer p) { return p.getGameProfile().getName(); }
-    static Contracts contrats(ServerPlayer p) { return Store.de(p.server).contrats(); }
-
-    private static boolean connait(ServerPlayer p, String recette) {
-        Recipe r = Config.catalogue().recette(recette);
-        return r != null && Store.joueur(p).connait(r);
-    }
 
     /** L'interface demande une mise à jour toutes les quelques secondes : c'est ce temps qui est compté. */
     private static void presence(ServerPlayer p) {
         long now = System.currentTimeMillis();
         Long avant = PRESENCE.put(p.getUUID(), now);
         if (avant != null && now - avant < 30_000 && JobCheck.potionniste(p)) Store.joueur(p).compter("temps_ms", now - avant);
-    }
-
-    static void prevenir(MinecraftServer serveur, String uuid, String message) {
-        if (uuid.isEmpty()) return;
-        ServerPlayer p = serveur.getPlayerList().getPlayer(UUID.fromString(uuid));
-        if (p != null) dire(p, message);
     }
 
     static void dire(ServerPlayer p, String message) {
@@ -343,7 +291,7 @@ public final class Service {
         ItemStack modele;
         int n;
         if (r.potion()) {
-            modele = Donnees.creer(c, new Fiole(r.id, j.qualite, j.variante, j.joueurNom, 1), 1);
+            modele = Donnees.creer(c, new Fiole(r.id, j.qualite, j.variante, j.joueurNom), 1);
             n = j.lot;
         } else {
             // une préparation soignée donne un ingrédient plus pur
@@ -520,87 +468,5 @@ public final class Service {
         if (maitre.level() != eleve.level() || maitre.distanceTo(eleve) > 6) return Reponse.non("Rapprochez-vous.");
         apprendre(eleve, r);
         return Reponse.oui(nom(eleve) + " a appris : " + r.nom + ".");
-    }
-
-    // ---------------------------------------------------------------- commandes
-
-    private static Reponse contratsFermes() { return Config.reglages().actif("contrats") ? null : Reponse.non("Le tableau des commandes est fermé pour le moment."); }
-
-    public static Reponse creerContrat(ServerPlayer p, String recette, int quantite, int qualite, long recompense, int jours) {
-        Reponse off = contratsFermes();
-        if (off != null) return off;
-        Contracts k = contrats(p);
-        Recipe r = Config.catalogue().recette(recette);
-        if (r != null && r.secrete) return Reponse.non("Potion inconnue.");
-        String e = k.verifier(Config.reglages(), p.getStringUUID(), r, quantite, qualite, recompense, jours);
-        if (e != null) return Reponse.non(e);
-        FournisseurEcus f = Ecus.actuel();
-        if (f == null) return Reponse.non("Aucune monnaie n'est reliée à l'alchimie : préviens un admin.");
-        if (!f.retirer(p, recompense, "Commande d'alchimie")) return Reponse.non("Il te faut " + recompense + " écus sur toi.");
-        Contrat c = k.creer(p.getStringUUID(), nom(p), r, quantite, qualite, recompense, jours, System.currentTimeMillis());
-        annoncer(p.server, "Nouvelle commande de " + nom(p) + " : " + quantite + " x " + r.nom + " pour " + recompense + " écus.");
-        return Reponse.oui("Commande n° " + c.id + " affichée. Les " + recompense + " écus sont mis de côté.");
-    }
-
-    static void annoncer(MinecraftServer serveur, String message) {
-        for (ServerPlayer p : serveur.getPlayerList().getPlayers()) if (JobCheck.potionniste(p)) dire(p, message);
-    }
-
-    public static Reponse livrer(ServerPlayer p, int id) {
-        Contracts k = contrats(p);
-        Contrat c = k.trouver(id);
-        if (c == null || c.statut != Contracts.Statut.ACCEPTEE || !c.potionniste.equals(p.getStringUUID())) return Reponse.non("Cette commande n'est pas la tienne.");
-        if (c.limite <= System.currentTimeMillis()) return Reponse.non("La date limite est passée.");
-        int reste = c.quantite - c.dejaLivre();
-        List<Fiole> fioles = new ArrayList<>();
-        for (ItemStack s : p.getInventory().items) {
-            Fiole f = reste > 0 ? Donnees.fiole(s) : null;
-            if (f == null || !k.accepte(c, f)) continue;
-            f.nombre = Math.min(reste, s.getCount());
-            s.shrink(f.nombre);
-            reste -= f.nombre;
-            fioles.add(f);
-        }
-        if (fioles.isEmpty()) return Reponse.non("Tu n'as aucune fiole qui convient (qualité " + Quality.of(c.qualiteMin).nom.toLowerCase() + " au moins).");
-        p.containerMenu.broadcastChanges();
-        int livrees = fioles.stream().mapToInt(f -> f.nombre).sum();
-        boolean fini = k.livrer(c, fioles);
-        PlayerData d = Store.joueur(p);
-        d.compter("vendues", livrees);
-        if (!fini) return Reponse.oui(livrees + " fioles déposées, encore " + reste + " à livrer.");
-        d.compter("contrats", 1);
-        Recipe r = Config.catalogue().recetteBrute(c.recette);
-        int xp = r == null ? 0 : Rules.xpContrat(Config.reglages(), d, r, c.quantite, jour());
-        gagner(p, d, xp);
-        prevenir(p.server, c.client, "Ta commande n° " + c.id + " est prête : /alchemy contrats puis « Retirer ».");
-        Reponse paie = viderBoite(p);
-        return Reponse.oui("Commande n° " + c.id + " honorée" + (xp > 0 ? " (+" + xp + " xp). " : ". ") + paie.message());
-    }
-
-    static Reponse viderBoite(ServerPlayer p) {
-        Contracts.Boite b = contrats(p).boite(p.getStringUUID());
-        if (b.vide()) return Reponse.non("Rien à retirer.");
-        long ecus = 0;
-        if (b.ecus > 0) {
-            FournisseurEcus f = Ecus.actuel();
-            if (f != null && f.donner(p, b.ecus, "Commande d'alchimie")) {
-                ecus = b.ecus;
-                b.ecus = 0;
-            }
-        }
-        List<Fiole> fioles = b.fioles;
-        b.fioles = new ArrayList<>();
-        int n = 0;
-        for (Fiole f : fioles) {
-            ItemStack modele = Donnees.creer(Config.catalogue(), f, 1);
-            if (modele.isEmpty()) {
-                b.fioles.add(f); // recette retirée du fichier : gardée jusqu'à son retour
-                continue;
-            }
-            donner(p, modele, f.nombre);
-            n += f.nombre;
-        }
-        if (ecus == 0 && n == 0) return Reponse.non("Retrait impossible pour le moment : préviens un admin.");
-        return Reponse.oui("Retiré : " + (ecus > 0 ? ecus + " écus" : "") + (ecus > 0 && n > 0 ? " et " : "") + (n > 0 ? n + " fioles" : "") + ".");
     }
 }
