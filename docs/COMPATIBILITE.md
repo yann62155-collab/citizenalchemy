@@ -11,13 +11,10 @@
 | Citizen Minimap, Hub, Craft | Aucun lien direct. |
 | Joueurs Xbox / Bedrock | L'interface, les blocs et les objets demandent le mod côté client. Non vérifié à travers Geyser. |
 
-## Vérifié
+## Vérifié à chaque compilation
 
 - Règles, tests exécutés et réussis : catalogue complet, aucune recette bloquée, qualité, expérience limitée, recherche, paiements, commandes, infusions, fichiers invalides.
-
-## Écrit, pas encore exécuté
-
-- Compilation NeoForge complète et tests serveur (`runGameTestServer`) : chaque recette est fabriquée puis récupérée, métier obligatoire, refus sans perte, sauvegardes, paiement unique, effets, étagère.
+- Compilation avec NeoForge 21.1.215 et tests sur serveur (`runGameTestServer`) : chaque recette est fabriquée puis récupérée, métier obligatoire, refus sans perte, sauvegardes, paiement unique, effets, étagère.
 
 ## À vérifier en jeu
 

@@ -283,8 +283,9 @@ public final class AlchemyGameTests {
         h.assertTrue(p.getMaxHealth() == avant + 4, "Deux cœurs de plus");
         boire(h, p, "essence_phoenix", Quality.NORMALE);
         h.assertTrue(p.hasEffect(Registre.RENAISSANCE), "Renaissance active");
-        p.invulnerableTime = 0;
-        p.hurt(p.damageSources().generic(), 10_000);
+        // un joueur qui vient d'apparaître ignore les coups : on passe directement par la mort
+        p.setHealth(0);
+        p.die(p.damageSources().generic());
         h.assertTrue(p.isAlive() && p.getHealth() > 0 && !p.hasEffect(Registre.RENAISSANCE), "Une seule renaissance");
         h.succeed();
     }
